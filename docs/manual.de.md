@@ -517,10 +517,11 @@ mdVü hat einige bewusst gesetzte harte Grenzen. Sie sorgen dafür, dass eine un
 | `L` / `H` / `C` | Dokument: mit den Pfeiltasten durch Links / Suchtreffer / Änderungen |
 | `Tab` / `Umschalt+Tab` | Dokument: nächster / voriger Link |
 | `Eingabe` | Dokument: aktivem Link folgen |
-| `Strg+C` | Dokument: Auswahl kopieren — als Text und mit Formatierung für Word, Outlook & Co. Bilder gehen als Verweis auf die Originaldatei mit (im Originalformat); Word bettet sie beim Einfügen ein |
+| `Strg+C` | Dokument: Auswahl kopieren — als Text und mit Formatierung für Word, Outlook & Co. Bilder gehen als Verweis auf die Originaldatei mit (im Originalformat); Word bettet sie beim Einfügen ein. In einer Tabelle sind die Zellen durch Tabulatoren getrennt, angeschnittene Zeilen werden mit leeren Zellen aufgefüllt, so bleiben die Spalten in Excel an ihrem Platz; die formatierte Fassung ist eine Tabelle nur aus den markierten Zeilen |
 | `Strg+Umschalt+C` | Dokument: Auswahl als Markdown kopieren |
-| Rechte Maustaste | Dokument: Menü mit Kopieren, Als Markdown kopieren, Zurück und Vor |
+| Rechte Maustaste | Dokument: Menü mit Kopieren, Als Markdown kopieren, Zurück und Vor; in einer Tabelle zusätzlich die drei Einträge *Tabelle als … kopieren* |
 | *Kopieren* am Codeblock | Erscheint oben rechts, solange die Maus über einem Codeblock steht; kopiert den ganzen Code als reinen Text |
+| *Kopieren ▾* an einer Tabelle | Erscheint oben rechts, solange die Maus über einer Tabelle steht; kopiert die ganze Tabelle als Markdown, als Text (Tab-getrennt, für Excel) oder als HTML (formatiert für Word, Outlook & Co.) |
 | `Strg+Mausrad` | Dokument: Zoom (50–200 %). Ein Klick auf den Zoomwert im Footer bietet alle Stufen an; der Zoom bleibt für den nächsten Start erhalten |
 | `F5` | Dokument neu laden (beendet die Änderungsanzeige) / auf der Trefferliste neu suchen |
 | `F6` | Zwischen Bereichen wechseln (Baum / Dokument / Editor) |

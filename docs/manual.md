@@ -517,10 +517,11 @@ mdVü has a few deliberate hard limits. They exist so that an unusual file canno
 | `L` / `H` / `C` | Document: walk through links / search hits / changes with the arrow keys |
 | `Tab` / `Shift+Tab` | Document: next / previous link |
 | `Enter` | Document: follow the active link |
-| `Ctrl+C` | Document: copy the selection — as text, and with formatting for Word, Outlook & Co. Images go along as links to the original files (in their original format); Word embeds them when pasting |
+| `Ctrl+C` | Document: copy the selection — as text, and with formatting for Word, Outlook & Co. Images go along as links to the original files (in their original format); Word embeds them when pasting. In a table the cells are separated by tabs, and cut-off rows are filled with empty cells, so the columns stay in place in Excel; the formatted version is a table of just the selected rows |
 | `Ctrl+Shift+C` | Document: copy the selection as Markdown |
-| Right mouse button | Document: menu with Copy, Copy as Markdown, Back and Forward |
+| Right mouse button | Document: menu with Copy, Copy as Markdown, Back and Forward; inside a table also the three *Copy table as …* entries |
 | *Copy* on a code block | Appears at the top right while the mouse is over a code block; copies the whole code as plain text |
+| *Copy ▾* on a table | Appears at the top right while the mouse is over a table; copies the whole table as Markdown, as text (tab-separated, for Excel) or as HTML (formatted for Word, Outlook & Co.) |
 | `Ctrl+mouse wheel` | Document: zoom (50–200 %). A click on the zoom value in the footer offers all steps; the zoom is kept for the next start |
 | `F5` | Reload document (ends the display of changes) / search again on the result list |
 | `F6` | Switch between panes (tree / document / editor) |
