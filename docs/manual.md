@@ -150,7 +150,7 @@ The folder view shows the folder of the current document, filtered to `*.md`. It
 
 In the **folder view** and the **outline** the strip appears above the tree. As you type, the tree is filtered — to matching files or headings — and hits are highlighted. The arrow-down key moves the focus from the search field into the tree, so you can type, then browse without touching the mouse. When you close the strip, the tree is expanded the way it was before the search.
 
-**Filter this folder** — `Ctrl+Q` (or `Ctrl+Shift+F3`) is the quick way: it opens the strip for the folder you are standing in. Typing filters only that folder — the selected file and its neighbours, no subfolders; the rest of the tree stays as it is. The text matches from the **start of the name**, and special characters don't count: `dboadre` finds `[dbo].[Adresse]`, `adr` finds `Adresse.md` but not `Postadresse.md`. Arrow Down jumps to the first match. The `^` button — or `Ctrl+Q` again in the field — switches between *from the start* and *anywhere in the name* (special characters don't count there either: `dbocn` finds `dbo.cn_AdCopy`); `Ctrl+F3` widens the same text to the whole tree. In the outline, `Ctrl+Q` filters the headings of one level.
+**Filter this folder** — `Ctrl+Q` (or `Ctrl+Shift+F3`) is the quick way: it opens the strip for the folder you are standing in. Typing filters only that folder — the selected file and its neighbours, no subfolders; the rest of the tree stays as it is. Special characters don't count, and the name has to **start** with what you type: `dboadre` finds `[dbo].[Adresse]`, `adr` finds `Adresse.md` but not `Postadresse.md`. A **space** stands for “anything in between”: `dbo copy` finds `dbo.cn_AdCopy`. A space at the very beginning lets the first part sit anywhere: ` adr` also finds `Postadresse.md`. The `~` button — or `Ctrl+Q` again in the field — switches to Obsidian style: all characters in this order, whatever lies between (`dcac` finds `dbo.cn_AdCopy`). In quotes, the text is searched exactly as typed. Arrow Down jumps to the first match; `Ctrl+F3` widens the same text to the whole tree, and the same rules apply there. In the outline, `Ctrl+Q` filters the headings of one level.
 
 In the **document, source text, CSS editor and print preview** the strip appears below the path bar and works like a browser's find bar: `Enter` and `Shift+Enter` step through the hits (in the document and the print preview, a further `Enter` moves into the text instead — see *Reading with the keyboard*), a counter shows *hit / total*, and all hits are highlighted at once. Three toggles refine the search:
 
@@ -513,7 +513,7 @@ mdVü has a few deliberate hard limits. They exist so that an unusual file canno
 | `Ctrl+F` | Search in the main pane |
 | `F3` / `Shift+F3` | Next / previous hit in the main pane |
 | `Ctrl+F3` | Search in the focused pane on/off (incl. folder view and outline) |
-| `Ctrl+Q` / `Ctrl+Shift+F3` | Filter this folder: only the current level of the folder view or outline, from the start of the name |
+| `Ctrl+Q` / `Ctrl+Shift+F3` | Filter this folder: only the current level of the folder view or outline (again in the field: Obsidian style) |
 | `Ctrl+Shift+F` | Search in files (vault, repository or folder) |
 | `Esc` | Back into the search field; in the field: close the search strip / clear the highlights / back to scrolling |
 | `0` / `1` / `F7` | Document: scroll / caret / switch between them |
