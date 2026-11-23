@@ -210,6 +210,16 @@ xychart-beta horizontal
     bar [12.5, -4, 7, 3]
 ```
 
+Werte an den Balken (Mermaids `showDataLabel`) und eine Breitenbegrenzung nach `|` in der ersten Zeile des Blocks — hier die halbe Spalte. Die Breite ist eine Erweiterung von mdVü nach dem Vorbild der Bildgrößen (`![alt|300]`); `|400` hieße 400 px:
+
+```mermaid |50%
+%%{init: {"xyChart": {"showDataLabel": true}}}%%
+xychart-beta horizontal
+    title Größte Notizen (KB)
+    x-axis [Handbuch, Tagebuch, Rezepte, Ideen, Todo]
+    bar [182, 96, 41, 12, 3]
+```
+
 ```mermaid
 sequenceDiagram
     actor L as Leser

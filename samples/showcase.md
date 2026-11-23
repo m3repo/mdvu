@@ -210,6 +210,16 @@ xychart-beta horizontal
     bar [12.5, -4, 7, 3]
 ```
 
+Values on the bars (Mermaid's `showDataLabel`) and a width limit after `|` in the first line of the block — here half the column. The width is an mdVü extension in the style of image sizes (`![alt|300]`); `|400` would mean 400 px:
+
+```mermaid |50%
+%%{init: {"xyChart": {"showDataLabel": true}}}%%
+xychart-beta horizontal
+    title Largest notes (KB)
+    x-axis [Handbook, Journal, Recipes, Ideas, Todo]
+    bar [182, 96, 41, 12, 3]
+```
+
 ```mermaid
 sequenceDiagram
     actor R as Reader
