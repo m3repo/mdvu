@@ -434,7 +434,7 @@ The full reference with worked examples is in [Customizing with CSS](css-customi
 Behind the page, everything is kept in the settings folder:
 
 ```
-%APPDATA%\m3Works\mdVu
+%APPDATA%\m3worksde\mdVu
 ```
 
 In [portable mode](#portable-use) it is the program folder instead. It contains `settings.yaml` (your settings), `state.yaml` (what mdVü remembers by itself: recent files, window size, the license acceptance), `user.css` (your stylesheet), `favorites.yaml` (your favorites) and `tags.yaml` (your own tags).
@@ -477,7 +477,7 @@ The settings worth knowing about (`settings.yaml`):
 | `performance/textCache/idleMinutes` | after this many minutes without navigation the text cache shrinks one step, at most to halfway between the two values, so a window left open gives memory back (default 5, `0` = off) |
 | `performance/imageCache/maxMB` | memory for decoded images in MB (default 64, at least 8). Images are kept at the size they are shown, so scrolling and returning to a page do not decode them again. Takes effect on the next start |
 | `performance/images/wicDecoder` | decode PNG and JPEG with the Windows image decoder, which is considerably faster (default `true`); `false` uses the previous built-in decoders — a way out if an image looks wrong |
-| `performance/emojiCache/diskMB` | size limit in MB for the file in which mdVü keeps colour emoji once they have been drawn (default 16, `0` = off). Drawing an emoji for the first time takes several milliseconds; with the file, a restart does not draw them again. The file lies in `%LOCALAPPDATA%\m3Works\cache\emoji` (portable: `cache\emoji` next to the program) and may be deleted at any time. Takes effect on the next start |
+| `performance/emojiCache/diskMB` | size limit in MB for the file in which mdVü keeps colour emoji once they have been drawn (default 16, `0` = off). Drawing an emoji for the first time takes several milliseconds; with the file, a restart does not draw them again. The file lies in `%LOCALAPPDATA%\m3worksde\cache\emoji` (portable: `cache\emoji` next to the program) and may be deleted at any time. Takes effect on the next start |
 | `performance/resize/budgetMs`, `performance/resize/settleMs`, `performance/resize/refreshMs` | timing of the re-layout while a window is being resized |
 | `developer/footerWindowSize` | show the window size (`w: … h: …`) as the first item of the status bar — a help for screenshots and testing. `false` (default) or `true`. Takes effect on the next start |
 
@@ -596,8 +596,8 @@ mdVü writes `mdvu.crash.log` next to the executable. If that folder is read-onl
 
 To remove the rest as well:
 
-- the settings folder `%APPDATA%\m3Works\mdVu` (settings, favorites, tags and your `user.css`)
-- the registry key `HKCU\Software\m3Works\mdVu` (the license acknowledgement)
+- the settings folder `%APPDATA%\m3worksde\mdVu` (settings, favorites, tags and your `user.css`)
+- the registry key `HKCU\Software\m3worksde\mdVu` (the license acknowledgement)
 
 That's everything mdVü ever touches. In [portable mode](#portable-use), deleting the program folder is all there is to it — unless you removed a registration from an earlier installed copy, nothing was written elsewhere.
 

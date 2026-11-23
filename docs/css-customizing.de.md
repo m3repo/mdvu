@@ -2,7 +2,7 @@
 
 *[English version](css-customizing.md)*
 
-mdVü stellt Dokumente mit einem kleinen, eingebauten Stylesheet dar. `Strg+4` öffnet das **eigene** Stylesheet, das darüber gelegt wird — für Schriftart, Farben, Abstände und die Code-Hervorhebung. Die Datei heißt `user.css`, liegt im Einstellungsordner (`%APPDATA%\m3Works\mdVu`) und bleibt über Updates hinweg erhalten.
+mdVü stellt Dokumente mit einem kleinen, eingebauten Stylesheet dar. `Strg+4` öffnet das **eigene** Stylesheet, das darüber gelegt wird — für Schriftart, Farben, Abstände und die Code-Hervorhebung. Die Datei heißt `user.css`, liegt im Einstellungsordner (`%APPDATA%\m3worksde\mdVu`) und bleibt über Updates hinweg erhalten.
 
 Diese Seite ist die Referenz: wie die Kaskade arbeitet, welche Selektoren und Eigenschaften es gibt und wo die Fallstricke liegen.
 
@@ -244,7 +244,7 @@ Zur Erinnerung: Margins addieren sich zum Gap, statt mit ihm zu verschmelzen. We
 
 ## Wo die Datei liegt
 
-`%APPDATA%\m3Works\mdVu\user.css`
+`%APPDATA%\m3worksde\mdVu\user.css`
 
 Die CSS-Ansicht schreibt sofort durch, ein externer Editor sieht die Änderungen also unmittelbar. Umgekehrt — die Datei von außen bearbeiten, während mdVü läuft — vorher das Programm schließen, sonst überschreibt die laufende Instanz die Änderungen.
 

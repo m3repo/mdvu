@@ -2,7 +2,7 @@
 
 *[Deutsche Version](css-customizing.de.md)*
 
-mdVü renders your documents with a small, built-in stylesheet. `Ctrl+4` opens **your own** stylesheet on top of it — change the font, the colours, the spacing, the code highlighting. The file is called `user.css`, lives in the settings folder (`%APPDATA%\m3Works\mdVu`) and survives updates.
+mdVü renders your documents with a small, built-in stylesheet. `Ctrl+4` opens **your own** stylesheet on top of it — change the font, the colours, the spacing, the code highlighting. The file is called `user.css`, lives in the settings folder (`%APPDATA%\m3worksde\mdVu`) and survives updates.
 
 This page is the reference: how the cascade works, which selectors and properties exist, and where the traps are.
 
@@ -244,7 +244,7 @@ Remember that margins add on top of the gap rather than collapsing into it. If y
 
 ## Where the file lives
 
-`%APPDATA%\m3Works\mdVu\user.css`
+`%APPDATA%\m3worksde\mdVu\user.css`
 
 The CSS view writes it through immediately, so an external editor sees your changes right away. In the other direction — editing the file from outside while mdVü is running — close the program first, otherwise the running instance overwrites your edits.
 

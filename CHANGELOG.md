@@ -4,6 +4,12 @@
 
 All notable changes to mdVü are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions are `Major.Minor.Patch`, and the fourth number in the file version of the EXE is the build counter.
 
+## [Unreleased]
+
+### Changed
+
+- **Settings folder moved** from `%APPDATA%\m3Works\mdVu` to `%APPDATA%\m3worksde\mdVu` (license acknowledgement: `HKCU\Software\m3worksde\mdVu`). mdVü moves the folder on the first start and keeps the license acknowledgement; nothing needs to be done. The emoji cache is rebuilt.
+
 ## [1.1.0] — 2026-11-21
 
 ### Added

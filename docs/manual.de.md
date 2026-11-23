@@ -434,7 +434,7 @@ Die vollständige Referenz mit durchgerechneten Beispielen steht in [Anpassen pe
 Hinter der Seite liegt alles im Einstellungsordner:
 
 ```
-%APPDATA%\m3Works\mdVu
+%APPDATA%\m3worksde\mdVu
 ```
 
 Im [portablen Modus](#portabel-nutzen) ist es stattdessen der Programmordner. Darin liegen `settings.yaml` (die Einstellungen), `state.yaml` (was mdVü sich selbst merkt: zuletzt benutzte Dateien, Fenstergröße, die Lizenz-Bestätigung), `user.css` (das eigene Stylesheet), `favorites.yaml` (die Favoriten) und `tags.yaml` (die eigenen Tags).
@@ -477,7 +477,7 @@ Die Einstellungen, die man kennen sollte (`settings.yaml`):
 | `performance/textCache/idleMinutes` | nach so vielen Minuten ohne Navigation schrumpft der Textcache einen Schritt, höchstens bis zur Mitte zwischen beiden Werten; ein liegengelassenes Fenster gibt so Speicher zurück (Standard 5, `0` = aus) |
 | `performance/imageCache/maxMB` | Speicher für dekodierte Bilder in MB (Standard 64, mindestens 8). Bilder werden in der Größe gehalten, in der sie erscheinen; Scrollen und die Rückkehr zu einer Seite dekodieren sie nicht erneut. Wirkt beim nächsten Start |
 | `performance/images/wicDecoder` | PNG und JPEG mit dem Bild-Decoder von Windows dekodieren, das ist deutlich schneller (Standard `true`); `false` nimmt die bisherigen eingebauten Decoder — ein Ausweg, falls ein Bild falsch aussieht |
-| `performance/emojiCache/diskMB` | Größengrenze in MB für die Datei, in der mdVü einmal gezeichnete Farb-Emojis aufbewahrt (Standard 16, `0` = aus). Ein Emoji zum ersten Mal zu zeichnen kostet einige Millisekunden; mit der Datei zeichnet ein Neustart sie nicht erneut. Die Datei liegt in `%LOCALAPPDATA%\m3Works\cache\emoji` (portabel: `cache\emoji` neben dem Programm) und darf jederzeit gelöscht werden. Wirkt beim nächsten Start |
+| `performance/emojiCache/diskMB` | Größengrenze in MB für die Datei, in der mdVü einmal gezeichnete Farb-Emojis aufbewahrt (Standard 16, `0` = aus). Ein Emoji zum ersten Mal zu zeichnen kostet einige Millisekunden; mit der Datei zeichnet ein Neustart sie nicht erneut. Die Datei liegt in `%LOCALAPPDATA%\m3worksde\cache\emoji` (portabel: `cache\emoji` neben dem Programm) und darf jederzeit gelöscht werden. Wirkt beim nächsten Start |
 | `performance/resize/budgetMs`, `performance/resize/settleMs`, `performance/resize/refreshMs` | Zeitverhalten des Neuumbruchs während der Größenänderung des Fensters |
 | `developer/footerWindowSize` | die Fenstergröße (`w: … h: …`) als ersten Eintrag der Statuszeile zeigen — eine Hilfe für Screenshots und Tests. `false` (Standard) oder `true`. Wirkt beim nächsten Start |
 
@@ -596,8 +596,8 @@ mdVü schreibt `mdvu.crash.log` neben die ausführbare Datei. Ist dieser Ordner 
 
 Wer auch den Rest entfernen möchte:
 
-- den Einstellungsordner `%APPDATA%\m3Works\mdVu` (Einstellungen, Favoriten, Tags und die eigene `user.css`)
-- den Registry-Schlüssel `HKCU\Software\m3Works\mdVu` (die Lizenz-Bestätigung)
+- den Einstellungsordner `%APPDATA%\m3worksde\mdVu` (Einstellungen, Favoriten, Tags und die eigene `user.css`)
+- den Registry-Schlüssel `HKCU\Software\m3worksde\mdVu` (die Lizenz-Bestätigung)
 
 Mehr fasst mdVü nie an. Im [portablen Modus](#portabel-nutzen) genügt es, den Programmordner zu löschen — außer beim Entfernen der Registrierung einer früher installierten Kopie wurde nichts anderswo geschrieben.
 

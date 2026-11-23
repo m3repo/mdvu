@@ -61,7 +61,7 @@ The manual also ships inside the program: press `F1`.
 - No .NET, no Visual C++ redistributable, no WebView2 — the EXE is self-contained
 - Roughly 15 MB of disk space
 
-Settings live in `%APPDATA%\m3Works\mdVu` and the one-time license acknowledgement in `HKCU\Software\m3Works\mdVu`. Nothing else is written outside the program folder; removing those two removes every trace. In [portable mode](docs/manual.md#portable-use) not even that — everything stays next to the EXE.
+Settings live in `%APPDATA%\m3worksde\mdVu` and the one-time license acknowledgement in `HKCU\Software\m3worksde\mdVu`. Nothing else is written outside the program folder; removing those two removes every trace. In [portable mode](docs/manual.md#portable-use) not even that — everything stays next to the EXE.
 
 ## Download
 

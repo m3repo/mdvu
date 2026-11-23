@@ -60,7 +60,7 @@ Das Handbuch steckt außerdem im Programm: Taste `F1`.
 - Kein .NET, kein Visual-C++-Redistributable, kein WebView2 — die EXE bringt alles mit
 - Rund 15 MB Plattenplatz
 
-Die Einstellungen liegen unter `%APPDATA%\m3Works\mdVu`, die einmalige Lizenz-Bestätigung unter `HKCU\Software\m3Works\mdVu`. Sonst wird außerhalb des Programmordners nichts geschrieben; wer beides entfernt, entfernt jede Spur. Im [portablen Modus](docs/manual.de.md#portabel-nutzen) nicht einmal das — alles bleibt neben der EXE.
+Die Einstellungen liegen unter `%APPDATA%\m3worksde\mdVu`, die einmalige Lizenz-Bestätigung unter `HKCU\Software\m3worksde\mdVu`. Sonst wird außerhalb des Programmordners nichts geschrieben; wer beides entfernt, entfernt jede Spur. Im [portablen Modus](docs/manual.de.md#portabel-nutzen) nicht einmal das — alles bleibt neben der EXE.
 
 ## Download
 
