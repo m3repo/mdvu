@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Chocolatey package for mdVü. The version below is a placeholder: the
+  release script packs with "choco pack -version <x.y.z>" and puts the signed
+  setup (mdvu-<x.y.z>-setup.exe) into tools\ next to the install script.
+  The setup is embedded, not downloaded - mdVü is our own software.
+-->
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>mdvu</id>
+    <version>0.0.0</version>
+    <title>mdVü</title>
+    <authors>Martin Niedergesäß</authors>
+    <owners>m3repo</owners>
+    <projectUrl>https://github.com/m3repo/mdvu</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/m3repo/mdvu@master/packaging/mdvu/icon.png</iconUrl>
+    <copyright>© 2026 Martin Niedergesäß</copyright>
+    <licenseUrl>https://github.com/m3repo/mdvu/blob/master/LICENSE.md</licenseUrl>
+    <requireLicenseAcceptance>true</requireLicenseAcceptance>
+    <docsUrl>https://github.com/m3repo/mdvu/blob/master/docs/manual.md</docsUrl>
+    <bugTrackerUrl>https://github.com/m3repo/mdvu/issues</bugTrackerUrl>
+    <packageSourceUrl>https://github.com/m3repo/mdvu/tree/master/packaging/mdvu</packageSourceUrl>
+    <tags>markdown viewer reader md obsidian pdf print freeware</tags>
+    <summary>A fast, lean Markdown viewer for Windows - for reading, not writing.</summary>
+    <description><![CDATA[**Reading is not writing.** mdVü is a native Markdown viewer for Windows: it starts instantly, shows the file and gets out of your way. Obsidian, Typora and VS Code stay in charge of writing - mdVü is the tool for the quick look.
+
+## Features
+
+- **Lean** - a single signed EXE under 15 MB, no framework, no runtime, no browser engine.
+- **Offline and quiet** - no networking DLL, no telemetry, no update pings, no accounts.
+- **Note collections** - open a whole Obsidian vault or Git repository as a tree and leaf through it with the arrow keys. Wikilinks, embeds, callouts and `==highlights==` work as in Obsidian; search in all files.
+- **Print and PDF** - print preview and native vector PDF export, with automatic fitting of wide tables.
+- **Charts** - pie, bar, line and sequence diagrams from Mermaid code blocks, drawn natively.
+- **Tags, outline, back/forward, dark mode, your own `user.css`.**
+- **Languages** - English, German, French.
+
+## Installation notes
+
+The setup installs **per user** (no admin rights needed) to `%LOCALAPPDATA%\Programs\mdVu` of the account that runs Chocolatey, and adds a Start menu entry.
+
+## Package parameters
+
+- `/NoAssociation` - do not register mdVü for `.md` files ("Open with" and Explorer context menu).
+- `/NoDocs` - do not install the documentation and sample files.
+- `/DesktopIcon` - create a desktop icon.
+
+Example: `choco install mdvu --params "'/NoAssociation /DesktopIcon'"`
+
+mdVü is free to use (freeware, proprietary licence). Settings stay in `%APPDATA%\m3worksde\mdVu` when the package is uninstalled.
+]]></description>
+    <releaseNotes>https://github.com/m3repo/mdvu/blob/master/CHANGELOG.md</releaseNotes>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+    <file src="legal\**" target="legal" />
+  </files>
+</package>

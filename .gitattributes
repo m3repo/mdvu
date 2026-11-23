@@ -8,3 +8,7 @@
 *.pdf binary
 *.zip binary
 *.exe binary
+*.nupkg binary
+
+# Chocolatey-Paketvorlage: nicht in "git archive" (Doku im Setup)
+packaging/ export-ignore
