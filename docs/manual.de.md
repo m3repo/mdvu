@@ -140,7 +140,7 @@ Der Vergleich braucht das ganze Dokument: sehr große Dateien (über 2 MB Text) 
 
 ## Ordneransicht und Suche
 
-Die Ordneransicht zeigt den Ordner des aktuellen Dokuments, gefiltert auf `*.md`. Sie ist kein Vault und kein Workspace: es ist schlicht der Ordner, in dem man gerade ist, und sie folgt der Navigation. In einem Obsidian-Vault oder Git-Repository zeigt der Baum alle Unterordner, sonst zwei Ebenen tief — damit etwa `C:\` nicht das ganze Laufwerk durchsucht.
+Die Ordneransicht zeigt den Ordner des aktuellen Dokuments, gefiltert auf `*.md`. Sie ist kein Vault und kein Workspace: es ist schlicht der Ordner, in dem man gerade ist, und sie folgt der Navigation. Der Baum lässt sich beliebig tief aufklappen. In einem Obsidian-Vault oder Git-Repository prüft mdVü jeden Ordner vorab auf Markdown-Dateien und blendet leere aus. Sonst schaut es nur zwei Ebenen voraus — damit etwa `C:\` nicht das ganze Laufwerk durchsucht: ein Ordner ohne Markdown-Dateien in diesen zwei Ebenen erscheint blass (der Tooltip sagt *noch nicht geprüft*), Aufklappen prüft ihn — findet sich nichts, bleibt er blass und ohne Aufklapppfeil. Auch die Baumsuche und der Filter *zuletzt geändert* gehen dort nur zwei Ebenen unter den geöffneten Ordner. Änderungen auf der Platte beobachtet mdVü in einem Vault, Repository oder Favoriten-Ordner im ganzen Baum, sonst nur in den aufgeklappten Ordnern und im Ordner der offenen Datei.
 
 **Zuletzt geändert.** Ein farbiger Punkt hinter einer Datei zeigt, wie lange die letzte Änderung her ist — rot bis 10 Minuten, orange bis eine Stunde, gelb bis ein Tag, grau bis eine Woche. Ein Ordner zeigt den Punkt der zuletzt geänderten Datei darin, auch wenn er zugeklappt ist. Die Punkte gehen mit, solange mdVü offen ist, auch bei Änderungen durch andere Programme, und eine eben geänderte oder neue Datei leuchtet kurz auf. Die Uhr ⏱ im Kopf der Ordneransicht filtert den Baum: nur Dateien zeigen, die in den letzten 10 oder 30 Minuten, der letzten Stunde, den letzten 24 Stunden, 3 Tagen, der letzten Woche, im letzten Monat, in den letzten 3 Monaten oder im letzten Jahr geändert wurden. Der Filter bleibt beim Suchen in der Ordneransicht und beim Wechsel in einen anderen Ordner eingeschaltet; beim nächsten Start ist er wieder aus.
 
@@ -500,7 +500,7 @@ mdVü hat einige bewusst gesetzte harte Grenzen. Sie sorgen dafür, dass eine un
 | Seiten in Vorschau / Druck / PDF | 200 | die Ausgabe wird gekappt, mit Hinweis in der Statuszeile |
 | Einzelner Absatz | 100 KB | ein überlanger Absatz wird geteilt (betrifft generierte Dateien, nicht von Hand geschriebenen Text) |
 | Suchen in Dateien | 500 Dateien | die Trefferliste endet dort, mit dem Hinweis, die Suche einzugrenzen |
-| Tiefe der Ordneransicht | 2 Ebenen unter dem geöffneten Ordner | tiefere Ordner erscheinen nicht; keine Grenze in einem Obsidian-Vault oder Git-Repository |
+| Ordneransicht, vorab geprüft | 2 Ebenen unter jedem Ordner | tiefere Ordner erscheinen blass, bis man sie aufklappt; Baumsuche und Filter gehen 2 Ebenen unter den geöffneten Ordner; keine Grenze in einem Obsidian-Vault oder Git-Repository |
 
 ## Tastaturkürzel
 
