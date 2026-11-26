@@ -67,6 +67,8 @@ Settings live in `%APPDATA%\m3worksde\mdVu` and the one-time license acknowledge
 
 Releases are published on the [Releases page](https://github.com/m3repo/mdvu/releases/latest), all code-signed. `mdvu-<version>-setup.exe` installs for your user only, without admin rights, with a Start menu entry and — if you like — the `.md` file association; uninstall it under *Settings → Apps*. Prefer no installation? Take `mdvu.exe`, put it wherever you like and run it. For a USB stick or a tools folder take `mdvu-<version>-portable.zip`: it keeps settings, favorites and `user.css` in the program folder ([Portable use](docs/manual.md#portable-use)). Every release lists the SHA-256 of the file and a link to its VirusTotal report, so you can check that what you downloaded is what was published here.
 
+Using [Chocolatey](https://community.chocolatey.org/packages/mdvu)? `choco install mdvu` installs the same signed setup silently; `choco upgrade mdvu` keeps it current. Optional: `--params "'/NoAssociation /NoDocs /DesktopIcon'"`.
+
 ## Feedback
 
 The program is provided free of charge and "AS IS" — see [LICENSE](LICENSE.md).
