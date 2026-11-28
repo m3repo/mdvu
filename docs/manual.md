@@ -20,7 +20,7 @@ This is the extended manual for readers who want the whole picture, including in
 - [Favorites](#favorites)
 - [Tags](#tags)
 - [Path bar, back and forward](#path-bar-back-and-forward)
-- [The four views](#the-four-views)
+- [Views and windows](#views-and-windows)
 - [Printing and PDF](#printing-and-pdf)
 - [Converting an HTML file to Markdown](#converting-an-html-file-to-markdown)
 - [Dark mode](#dark-mode)
@@ -288,18 +288,19 @@ Links inside documents work as you'd expect: a relative link to another `.md` fi
 
 **Where a link leads.** Links that leave mdVü — web addresses and e-mail links — have their own color, so you can tell them from links within your documents before you click; mdVü still asks before it opens the browser. While the mouse is on a link, the status bar shows its target instead of the file name; in the link unit (`L`) it shows the target of the active link. The color can be changed with `a.external` in your [CSS](css-customizing.md).
 
-## The four views
+## Views and windows
 
-The document area holds four interchangeable views:
+The document area shows the document in two views; the stylesheet, the print preview and the settings open their own windows:
 
 | View | Shortcut | What it's for |
 |---|---|---|
 | **Markdown** | `Ctrl+1` | the rendered document — the normal view |
 | **Source** | `Ctrl+2` | the raw Markdown text, syntax-highlighted, read-only |
-| **CSS** | `Ctrl+4` | your own stylesheet, see [Customizing the display](#customizing-the-display) |
-| **Print preview** | `Ctrl+F2` or `Ctrl+3` | the paginated document as it will print |
+| **CSS** | *View → CSS* | your own stylesheet in an editor window, see [Customizing the display](#customizing-the-display) |
+| **Print preview** | `Ctrl+F2` | the paginated document as it will print, in its own window |
+| **Settings** | `Ctrl+,` | one window for all document windows, see [Settings](#settings) |
 
-Switching back from CSS to the Markdown view applies your changed stylesheet immediately.
+Stylesheet changes apply after a short pause in typing, to the document and to an open print preview; when the document changes, the preview rebuilds itself.
 
 ## Printing and PDF
 
@@ -405,7 +406,7 @@ mdVü draws the document itself, and screen readers (NVDA, JAWS, Narrator) canno
 
 ## Customizing the display
 
-*View → CSS* (`Ctrl+4`) opens your own stylesheet, which is applied on top of the built-in defaults. Use it to adjust things like font, font size, colours and spacing. The file (`user.css`) lives in the settings folder and survives updates.
+*View → CSS* opens your own stylesheet in an editor window, which is applied on top of the built-in defaults. Use it to adjust things like font, font size, colours and spacing. The file (`user.css`) lives in the settings folder and survives updates. `Ctrl+S` saves; closing the window saves as well.
 
 On first start it is pre-filled with a comment and one line:
 
@@ -421,13 +422,13 @@ The full reference with worked examples is in [Customizing with CSS](css-customi
 
 ## Settings
 
-*Help → Settings*, the gear in the toolbar or `Ctrl+,` open the settings page. It lists every setting with a short explanation, grouped by topic; settings you will rarely need follow under *Advanced* at the end of each group. Changes apply right away and are saved immediately — where a setting only takes effect for the next document, in new windows or after a restart, it says so. `↺` restores the default.
+*Help → Settings*, the gear in the toolbar or `Ctrl+,` open the settings window — one for all document windows, in front of the window it was last opened from. It lists every setting with a short explanation, grouped by topic; settings you will rarely need follow under *Advanced* at the end of each group. Changes apply right away and are saved immediately — where a setting only takes effect for the next document, in new windows or after a restart, it says so. `↺` restores the default.
 
-**Language:** mdVü speaks English, German and French. *Language* at the top of the settings page chooses the language of the user interface; by default it follows the display language of Windows, and a change takes effect after a restart. The built-in manual (`F1`) is available in English and German.
+**Language:** mdVü speaks English, German and French. *Language* at the top of the settings window chooses the language of the user interface; by default it follows the display language of Windows, and a change takes effect after a restart. The built-in manual (`F1`) is available in English and German.
 
-**Finding a setting:** when the page opens, the cursor is in the filter field at the top. Type a few letters and only the matching settings remain. Every word you type has to match; mdVü looks in the name, the explanation, the key (such as `print/table`) and the choices of a list. A word that matches a group heading shows the whole group, and `"two words"` looks for the words together.
+**Finding a setting:** when the window opens, the cursor is in the filter field at the top. Type a few letters and only the matching settings remain. Every word you type has to match; mdVü looks in the name, the explanation, the key (such as `print/table`) and the choices of a list. A word that matches a group heading shows the whole group, and `"two words"` looks for the words together.
 
-**With the keyboard:** `↓` (or `Enter`) leads from the filter into the list. The arrow keys then go from setting to setting; the current one is highlighted, and the status bar shows `SETTING 3/27`. `Enter` or `Tab` step into the controls of that setting — `Tab` moves between them, `Space` switches a check box or option, and the status bar shows `EDIT`. `Enter` or `Esc` take you back to the list; in a single-line text field, `↑` and `↓` also accept the input and move on to the next setting. `Esc` in the list returns to the filter. In the filter, `Esc` first clears the text, a second `Esc` closes the settings page.
+**With the keyboard:** `↓` (or `Enter`) leads from the filter into the list. The arrow keys then go from setting to setting; the current one is highlighted, and the status bar shows `SETTING 3/27`. `Enter` or `Tab` step into the controls of that setting — `Tab` moves between them, `Space` switches a check box or option, and the status bar shows `EDIT`. `Enter` or `Esc` take you back to the list; in a single-line text field, `↑` and `↓` also accept the input and move on to the next setting. `Esc` in the list returns to the filter. In the filter, `Esc` first clears the text, a second `Esc` closes the settings window.
 
 ### The settings file
 
@@ -470,7 +471,6 @@ The settings worth knowing about (`settings.yaml`):
 | `print/paper` | paper size: `A3`, `A4` (default), `A5`, `A6`, `Letter`, `Legal` — written by the page setup strip |
 | `print/orientation` | `portrait` (default) or `landscape` |
 | `print/printer` | printer name; empty means the Windows default printer |
-| `print/previewZoom` | zoom of the print preview: `fitpage` (default), `fitwidth` or a percentage such as `100` — written when you zoom |
 | `print/table/fit` | how wide tables are fitted: `shrink` (default) or `squeeze` |
 | `print/table/maxColPct` | maximum width of a long-text column in percent of the page (default 30) |
 | `print/table/minFontPct` | how far the font may shrink when fitting, in percent (default 70) |
@@ -538,8 +538,7 @@ mdVü has a few deliberate hard limits. They exist so that an unusual file canno
 | `Ctrl+,` | Settings |
 | `Ctrl+1` | Markdown view |
 | `Ctrl+2` | Source view |
-| `Ctrl+3` / `Ctrl+F2` | Print preview (`Esc` closes it) |
-| `Ctrl+4` | Edit CSS |
+| `Ctrl+F2` | Print preview (`Esc` closes it) |
 | `Ctrl+P` | Print |
 | `Ctrl+Shift+P` | Print preview with the focus in the page setup strip |
 | `Ctrl+Shift+B` | Read the document in the browser (for screen readers) |

@@ -2,7 +2,7 @@
 
 *[English version](css-customizing.md)*
 
-mdVü stellt Dokumente mit einem kleinen, eingebauten Stylesheet dar. `Strg+4` öffnet das **eigene** Stylesheet, das darüber gelegt wird — für Schriftart, Farben, Abstände und die Code-Hervorhebung. Die Datei heißt `user.css`, liegt im Einstellungsordner (`%APPDATA%\m3worksde\mdVu`) und bleibt über Updates hinweg erhalten.
+mdVü stellt Dokumente mit einem kleinen, eingebauten Stylesheet dar. *Ansicht → CSS* öffnet das **eigene** Stylesheet in einem Editor-Fenster, das darüber gelegt wird — für Schriftart, Farben, Abstände und die Code-Hervorhebung. Die Datei heißt `user.css`, liegt im Einstellungsordner (`%APPDATA%\m3worksde\mdVu`) und bleibt über Updates hinweg erhalten.
 
 Diese Seite ist die Referenz: wie die Kaskade arbeitet, welche Selektoren und Eigenschaften es gibt und wo die Fallstricke liegen.
 
@@ -239,14 +239,14 @@ Zur Erinnerung: Margins addieren sich zum Gap, statt mit ihm zu verschmelzen. We
 3. **Ein Selektor, den das Dokument gar nicht erzeugt?** Es gibt kein `strong`, `em`, `span` oder `div` — Inline-Auszeichnungen werden innerhalb eines Textlaufs gerendert, nicht als eigenes Element. Fett und kursiv lassen sich deshalb nicht getrennt gestalten.
 4. **Ein Kombinator?** `blockquote > p` wird ignoriert. Eine Nachfahren-Ebene (`blockquote p`) ist das Maximum.
 5. **`!important`?** Nicht unterstützt — und nicht nötig, weil das eigene Blatt ohnehin zuletzt kommt.
-6. **Zurück auf die Markdown-Ansicht geschaltet?** Das Stylesheet wird beim Verlassen der CSS-Ansicht angewandt (`Strg+1`).
+6. **Kurz gewartet?** Das Stylesheet wird nach einer kurzen Tipp-Pause angewandt.
 7. **Dunkelmodus an?** Das Dunkel-Blatt wird *vor* dem eigenen geladen, die eigenen Regeln gewinnen also — aber eine nur für hell gedachte Farbe gilt eben auch im Dunkelmodus.
 
 ## Wo die Datei liegt
 
 `%APPDATA%\m3worksde\mdVu\user.css`
 
-Die CSS-Ansicht schreibt sofort durch, ein externer Editor sieht die Änderungen also unmittelbar. Umgekehrt — die Datei von außen bearbeiten, während mdVü läuft — vorher das Programm schließen, sonst überschreibt die laufende Instanz die Änderungen.
+Das Editor-Fenster speichert mit `Strg+S` und beim Schließen; erst dann sieht ein externer Editor die Änderungen. Umgekehrt — die Datei von außen bearbeiten, während mdVü läuft — vorher das Programm schließen, sonst überschreibt die laufende Instanz die Änderungen.
 
 ---
 

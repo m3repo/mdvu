@@ -2,7 +2,7 @@
 
 *[Deutsche Version](css-customizing.de.md)*
 
-mdVü renders your documents with a small, built-in stylesheet. `Ctrl+4` opens **your own** stylesheet on top of it — change the font, the colours, the spacing, the code highlighting. The file is called `user.css`, lives in the settings folder (`%APPDATA%\m3worksde\mdVu`) and survives updates.
+mdVü renders your documents with a small, built-in stylesheet. *View → CSS* opens **your own** stylesheet in an editor window on top of it — change the font, the colours, the spacing, the code highlighting. The file is called `user.css`, lives in the settings folder (`%APPDATA%\m3worksde\mdVu`) and survives updates.
 
 This page is the reference: how the cascade works, which selectors and properties exist, and where the traps are.
 
@@ -239,14 +239,14 @@ Remember that margins add on top of the gap rather than collapsing into it. If y
 3. **A selector the document doesn't produce?** There is no `strong`, `em`, `span` or `div` — inline markup is rendered inside a text run, not as its own element. Bold and italic cannot be styled separately.
 4. **A combinator?** `blockquote > p` is ignored. One descendant level (`blockquote p`) is the maximum.
 5. **`!important`?** Not supported — and not needed, because your sheet comes last anyway.
-6. **Did you switch back to the Markdown view?** The stylesheet is applied when you leave the CSS view (`Ctrl+1`).
+6. **Did you wait a moment?** The stylesheet is applied after a short pause in typing.
 7. **Dark mode on?** The dark sheet is loaded *before* yours, so your rules win — but a colour you only meant for light mode will also apply in dark mode.
 
 ## Where the file lives
 
 `%APPDATA%\m3worksde\mdVu\user.css`
 
-The CSS view writes it through immediately, so an external editor sees your changes right away. In the other direction — editing the file from outside while mdVü is running — close the program first, otherwise the running instance overwrites your edits.
+The editor window saves with `Ctrl+S` and when you close it; only then does an external editor see your changes. In the other direction — editing the file from outside while mdVü is running — close the program first, otherwise the running instance overwrites your edits.
 
 ---
 

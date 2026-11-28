@@ -8,6 +8,7 @@ Hier stehen alle nennenswerten Änderungen an mdVü. Das Format folgt [Keep a Ch
 
 ### Geändert
 
+- **Druckvorschau, CSS und Einstellungen in eigenen Fenstern** statt als Ansicht im Dokumentbereich. Die Druckvorschau (`Strg+F2`) baut sich nach Änderungen am Dokument oder Stylesheet neu auf und merkt sich den Zoom selbst; die Einstellung `print/previewZoom` entfällt. Das Stylesheet (*Ansicht → CSS*) wird im Editor-Fenster bearbeitet und nach einer kurzen Tipp-Pause angewandt, `Strg+S` speichert. Für alle Dokumentfenster gibt es ein gemeinsames Einstellungsfenster. Die Kürzel `Strg+3` (Druckvorschau, weiter über `Strg+F2`) und `Strg+4` (CSS) entfallen.
 - **Einstellungsordner umgezogen** von `%APPDATA%\m3Works\mdVu` nach `%APPDATA%\m3worksde\mdVu` (Lizenz-Bestätigung: `HKCU\Software\m3worksde\mdVu`). mdVü verschiebt den Ordner beim ersten Start und übernimmt die Lizenz-Bestätigung; zu tun ist nichts. Der Emoji-Cache baut sich neu auf.
 
 ## [1.1.0] — 2026-11-21

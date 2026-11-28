@@ -20,7 +20,7 @@ Dies ist das ausführliche Handbuch für alle, die das ganze Bild wollen — sam
 - [Favoriten](#favoriten)
 - [Tags](#tags)
 - [Pfadleiste, vor und zurück](#pfadleiste-vor-und-zurück)
-- [Die vier Ansichten](#die-vier-ansichten)
+- [Ansichten und Fenster](#ansichten-und-fenster)
 - [Drucken und PDF](#drucken-und-pdf)
 - [HTML-Datei nach Markdown wandeln](#html-datei-nach-markdown-wandeln)
 - [Dunkelmodus](#dunkelmodus)
@@ -288,18 +288,19 @@ Links innerhalb von Dokumenten funktionieren wie erwartet: ein relativer Link au
 
 **Wohin ein Link führt.** Links, die mdVü verlassen – Webadressen und E-Mail-Links –, haben eine eigene Farbe; so erkennt man sie vor dem Klick neben den Links innerhalb der eigenen Dokumente. Die Rückfrage vor dem Öffnen des Browsers bleibt. Solange die Maus auf einem Link steht, zeigt die Statuszeile sein Ziel statt des Dateinamens; in der Link-Einheit (`L`) das Ziel des aktiven Links. Die Farbe lässt sich im eigenen [CSS](css-customizing.de.md) über `a.external` ändern.
 
-## Die vier Ansichten
+## Ansichten und Fenster
 
-Der Dokumentbereich beherbergt vier austauschbare Ansichten:
+Der Dokumentbereich zeigt das Dokument in zwei Ansichten; Stylesheet, Druckvorschau und Einstellungen öffnen eigene Fenster:
 
 | Ansicht | Kürzel | Wofür |
 |---|---|---|
 | **Markdown** | `Strg+1` | das gerenderte Dokument — die normale Ansicht |
 | **Quelltext** | `Strg+2` | der rohe Markdown-Text, syntaxgefärbt, nur lesend |
-| **CSS** | `Strg+4` | das eigene Stylesheet, siehe [Darstellung anpassen](#darstellung-anpassen) |
-| **Druckvorschau** | `Strg+F2` oder `Strg+3` | das umbrochene Dokument, so wie es druckt |
+| **CSS** | *Ansicht → CSS* | das eigene Stylesheet in einem Editor-Fenster, siehe [Darstellung anpassen](#darstellung-anpassen) |
+| **Druckvorschau** | `Strg+F2` | das umbrochene Dokument, so wie es druckt, in einem eigenen Fenster |
+| **Einstellungen** | `Strg+,` | ein Fenster für alle Dokumentfenster, siehe [Einstellungen](#einstellungen) |
 
-Beim Zurückschalten von der CSS-Ansicht auf die Markdown-Ansicht wird das geänderte Stylesheet sofort angewandt.
+Änderungen am Stylesheet wirken nach einer kurzen Tipp-Pause im Dokument und in einer offenen Druckvorschau; ändert sich das Dokument, baut sich die Vorschau neu auf.
 
 ## Drucken und PDF
 
@@ -405,7 +406,7 @@ mdVü zeichnet das Dokument selbst, und Screenreader (NVDA, JAWS, Windows-Sprach
 
 ## Darstellung anpassen
 
-Über *Ansicht → CSS* (`Strg+4`) lässt sich ein eigenes Stylesheet bearbeiten, das über die eingebauten Vorgaben gelegt wird. Damit können z.B. Schriftart, Schriftgröße, Farben und Abstände angepasst werden. Die Datei (`user.css`) liegt im Einstellungsordner und bleibt über Updates hinweg erhalten.
+Über *Ansicht → CSS* lässt sich in einem Editor-Fenster ein eigenes Stylesheet bearbeiten, das über die eingebauten Vorgaben gelegt wird. Damit können z.B. Schriftart, Schriftgröße, Farben und Abstände angepasst werden. Die Datei (`user.css`) liegt im Einstellungsordner und bleibt über Updates hinweg erhalten. `Strg+S` speichert, beim Schließen des Fensters wird ohnehin gespeichert.
 
 Beim ersten Start ist sie mit einem Kommentar und einer Zeile vorbelegt:
 
@@ -421,13 +422,13 @@ Die vollständige Referenz mit durchgerechneten Beispielen steht in [Anpassen pe
 
 ## Einstellungen
 
-*Hilfe → Einstellungen*, das Zahnrad in der Leiste oder `Strg+,` öffnen die Einstellungsseite. Sie zeigt jede Einstellung mit einer kurzen Erklärung, nach Themen gruppiert; selten gebrauchte folgen am Ende jeder Gruppe unter *Erweitert*. Änderungen wirken sofort und werden gleich gespeichert — wo eine Einstellung erst beim nächsten Dokument, in neuen Fenstern oder nach einem Neustart greift, steht es dabei. `↺` stellt die Vorgabe wieder her.
+*Hilfe → Einstellungen*, das Zahnrad in der Leiste oder `Strg+,` öffnen das Einstellungsfenster — eines für alle Dokumentfenster; es steht vor dem Fenster, aus dem es zuletzt geöffnet wurde. Es zeigt jede Einstellung mit einer kurzen Erklärung, nach Themen gruppiert; selten gebrauchte folgen am Ende jeder Gruppe unter *Erweitert*. Änderungen wirken sofort und werden gleich gespeichert — wo eine Einstellung erst beim nächsten Dokument, in neuen Fenstern oder nach einem Neustart greift, steht es dabei. `↺` stellt die Vorgabe wieder her.
 
-**Sprache:** mdVü gibt es auf Englisch, Deutsch und Französisch. *Sprache* oben auf der Einstellungsseite legt die Sprache der Oberfläche fest; als Vorgabe folgt sie der Anzeigesprache von Windows, ein Wechsel gilt nach einem Neustart. Das eingebaute Handbuch (`F1`) gibt es auf Englisch und Deutsch.
+**Sprache:** mdVü gibt es auf Englisch, Deutsch und Französisch. *Sprache* oben im Einstellungsfenster legt die Sprache der Oberfläche fest; als Vorgabe folgt sie der Anzeigesprache von Windows, ein Wechsel gilt nach einem Neustart. Das eingebaute Handbuch (`F1`) gibt es auf Englisch und Deutsch.
 
 **Eine Einstellung finden:** Beim Öffnen steht der Cursor im Filterfeld oben. Ein paar Buchstaben tippen, und es bleiben nur die passenden Einstellungen. Jedes getippte Wort muss passen; gesucht wird im Namen, in der Erklärung, im Schlüssel (etwa `print/table`) und in den Wahlmöglichkeiten einer Liste. Ein Wort, das auf eine Gruppenüberschrift passt, zeigt die ganze Gruppe, und `"zwei Wörter"` sucht die Wörter zusammen.
 
-**Mit der Tastatur:** `↓` (oder `Enter`) führt aus dem Filter in die Liste. Die Pfeiltasten gehen dann von Einstellung zu Einstellung; die aktuelle ist hervorgehoben, und die Statuszeile zeigt `SETTING 3/27`. `Enter` oder `Tab` führen in die Bedienelemente dieser Einstellung — `Tab` wechselt zwischen ihnen, die Leertaste schaltet ein Kästchen oder eine Option um, und die Statuszeile zeigt `EDIT`. `Enter` oder `Esc` führen zurück in die Liste; in einem einzeiligen Textfeld übernehmen auch `↑` und `↓` die Eingabe und gehen zur nächsten Einstellung. `Esc` in der Liste führt zurück in den Filter. Im Filter leert `Esc` zuerst den Text, ein zweites `Esc` schließt die Einstellungsseite.
+**Mit der Tastatur:** `↓` (oder `Enter`) führt aus dem Filter in die Liste. Die Pfeiltasten gehen dann von Einstellung zu Einstellung; die aktuelle ist hervorgehoben, und die Statuszeile zeigt `SETTING 3/27`. `Enter` oder `Tab` führen in die Bedienelemente dieser Einstellung — `Tab` wechselt zwischen ihnen, die Leertaste schaltet ein Kästchen oder eine Option um, und die Statuszeile zeigt `EDIT`. `Enter` oder `Esc` führen zurück in die Liste; in einem einzeiligen Textfeld übernehmen auch `↑` und `↓` die Eingabe und gehen zur nächsten Einstellung. `Esc` in der Liste führt zurück in den Filter. Im Filter leert `Esc` zuerst den Text, ein zweites `Esc` schließt das Einstellungsfenster.
 
 ### Die Einstellungsdatei
 
@@ -470,7 +471,6 @@ Die Einstellungen, die man kennen sollte (`settings.yaml`):
 | `print/paper` | Papierformat: `A3`, `A4` (Standard), `A5`, `A6`, `Letter`, `Legal` — wird von der Seiteneinrichtung geschrieben |
 | `print/orientation` | `portrait` (Hochformat, Standard) oder `landscape` (Querformat) |
 | `print/printer` | Druckername; leer bedeutet den Windows-Standarddrucker |
-| `print/previewZoom` | Zoom der Druckvorschau: `fitpage` (Standard), `fitwidth` oder ein Prozentwert wie `100` — wird beim Zoomen geschrieben |
 | `print/table/fit` | wie überbreite Tabellen eingepasst werden: `shrink` (Standard) oder `squeeze` |
 | `print/table/maxColPct` | maximale Breite einer Langtext-Spalte in Prozent der Seite (Standard 30) |
 | `print/table/minFontPct` | wie weit die Schrift beim Einpassen schrumpfen darf, in Prozent (Standard 70) |
@@ -538,8 +538,7 @@ mdVü hat einige bewusst gesetzte harte Grenzen. Sie sorgen dafür, dass eine un
 | `Strg+,` | Einstellungen |
 | `Strg+1` | Markdown-Ansicht |
 | `Strg+2` | Quelltext-Ansicht |
-| `Strg+3` / `Strg+F2` | Druckvorschau (`Esc` schließt sie) |
-| `Strg+4` | CSS bearbeiten |
+| `Strg+F2` | Druckvorschau (`Esc` schließt sie) |
 | `Strg+P` | Drucken |
 | `Strg+Umschalt+P` | Druckvorschau mit dem Fokus in der Seiteneinrichtung |
 | `Strg+Umschalt+B` | Dokument im Browser lesen (für Screenreader) |
