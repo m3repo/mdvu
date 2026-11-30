@@ -136,6 +136,8 @@ Nach dem automatischen Neuladen verschwinden die roten Teile — entfernte Blöc
 
 Nach so einem Vergleich wechselt mdVü in die Einheit *Änderungen* und wählt die erste Änderung. Ein bloßes Neuladen lässt dagegen die Leseposition stehen.
 
+**Nebeneinander:** *Ansicht → Vergleich nebeneinander* (solange Änderungen angezeigt werden) stellt links die frühere Fassung dar — entfernte Blöcke rot, geänderte Wörter rot markiert — und rechts das Dokument nur mit dem Neuen und Geänderten. Beide Seiten scrollen gemeinsam (*Ansicht → Dokument und Quelltext koppeln*); derselbe Befehl, `Strg+1` oder der Änderungs-Chip führen zur normalen Ansicht zurück. Mit der Einstellung `document/compareView` = `split` öffnen selbst gestartete Vergleiche gleich nebeneinander; das Neuladen nach einer Änderung durch ein anderes Programm bleibt immer in einer Ansicht.
+
 Der Vergleich braucht das ganze Dokument: sehr große Dateien (über 2 MB Text) erscheinen ohne die Änderungen. In Codeblöcken und im Frontmatter sind nur die neuen Zeilen markiert; entfernte Zeilen erscheinen dort nicht. Frontmatter-Schlüssel, die nur umgestellt wurden, erscheinen als entfernte und eingefügte Zeilen.
 
 ## Ordneransicht und Suche
@@ -458,6 +460,7 @@ Die Einstellungen, die man kennen sollte (`settings.yaml`):
 | Schlüssel | Bedeutung |
 |---|---|
 | `document/showChanges` | beim Neuladen nach einer Änderung durch ein anderes Programm zeigen, was sich geändert hat (`true`, Standard), oder einfach neu laden (`false`) — siehe [Sehen, was sich geändert hat](#sehen-was-sich-geändert-hat) |
+| `document/compareView` | wie ein selbst gestarteter Vergleich erscheint: `inline` (Standard, in einer Ansicht) oder `split` (nebeneinander) |
 | `document/showRemoved` | entfernte Blöcke und Wörter in der Änderungsanzeige: `fade` (Standard: 5 Sekunden nach dem automatischen Neuladen ausgeblendet), `show` (immer) oder `hide` (nie) |
 | `document/showFrontmatter` | YAML-Kopf vollständig zeigen (`true`, Standard) oder auf eine Zeile einklappen — geschrieben von *Ansicht → Frontmatter anzeigen* |
 | `document/lineBreaks` | Zeilenumbrüche außerhalb eines Obsidian-Vaults: `standard` (Standard, Markdown-Standard) oder `newline` (jeder Zeilenumbruch bricht um, wie in Typora). Im Vault gilt dessen eigene Einstellung. Wirkt beim nächsten Start |

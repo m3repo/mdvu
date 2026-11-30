@@ -136,6 +136,8 @@ After an automatic reload the red parts — removed blocks and words — disappe
 
 After such a comparison mdVü switches to the unit *Changes* and selects the first change. A reload by itself keeps your reading position instead.
 
+**Side by side:** *View → Compare side by side* (while changes are shown) puts the earlier version on the left — removed blocks in red, changed words highlighted in red — and the document on the right with only the new and changed parts. Both sides scroll together (*View → Couple document and source*); the same command, `Ctrl+1` or the changes chip return to the normal view. With the setting `document/compareView` = `split`, comparisons you start yourself open side by side right away; a reload after a change by another program always stays in one view.
+
 Comparing needs the whole document: very large files (over 2 MB of text) are shown without the changes. In code blocks and the frontmatter only the new lines are marked; removed lines are not shown there. Frontmatter keys that only moved show up as removed and inserted lines.
 
 ## Folder view and search
@@ -458,6 +460,7 @@ The settings worth knowing about (`settings.yaml`):
 | Key | Meaning |
 |---|---|
 | `document/showChanges` | show what changed when the open file is reloaded after a change by another program (`true`, default) or just reload (`false`) — see [Seeing what changed](#seeing-what-changed) |
+| `document/compareView` | how a comparison you start yourself is shown: `inline` (default, in one view) or `split` (side by side) |
 | `document/showRemoved` | removed blocks and words while changes are shown: `fade` (default: hidden 5 seconds after an automatic reload), `show` (always) or `hide` (never) |
 | `document/showFrontmatter` | show the YAML header in full (`true`, default) or collapse it to one line — written by *View → Show Frontmatter* |
 | `document/lineBreaks` | line breaks outside an Obsidian vault: `standard` (default, Markdown standard) or `newline` (every line break breaks, as in Typora). Inside a vault, the vault's own setting applies. Takes effect on the next start |
