@@ -290,12 +290,13 @@ Links innerhalb von Dokumenten funktionieren wie erwartet: ein relativer Link au
 
 ## Ansichten und Fenster
 
-Der Dokumentbereich zeigt das Dokument in zwei Ansichten; Stylesheet, Druckvorschau und Einstellungen öffnen eigene Fenster:
+Der Dokumentbereich zeigt das Dokument in zwei Ansichten oder beide nebeneinander; Stylesheet, Druckvorschau und Einstellungen öffnen eigene Fenster:
 
 | Ansicht | Kürzel | Wofür |
 |---|---|---|
 | **Markdown** | `Strg+1` | das gerenderte Dokument — die normale Ansicht |
 | **Quelltext** | `Strg+2` | der rohe Markdown-Text, syntaxgefärbt, nur lesend |
+| **Dokument und Quelltext** | `Strg+3` | beide nebeneinander; Suche und Zoom gelten dem Bereich mit dem Fokus, `Strg+Umschalt+Leertaste` oder ein Doppelklick auf seinen Kopf maximiert ihn |
 | **CSS** | *Ansicht → CSS* | das eigene Stylesheet in einem Editor-Fenster, siehe [Darstellung anpassen](#darstellung-anpassen) |
 | **Druckvorschau** | `Strg+F2` | das umbrochene Dokument, so wie es druckt, in einem eigenen Fenster |
 | **Einstellungen** | `Strg+,` | ein Fenster für alle Dokumentfenster, siehe [Einstellungen](#einstellungen) |
@@ -538,6 +539,8 @@ mdVü hat einige bewusst gesetzte harte Grenzen. Sie sorgen dafür, dass eine un
 | `Strg+,` | Einstellungen |
 | `Strg+1` | Markdown-Ansicht |
 | `Strg+2` | Quelltext-Ansicht |
+| `Strg+3` | Dokument und Quelltext nebeneinander |
+| `Strg+Umschalt+Leertaste` | Aktiven Bereich der Nebeneinander-Ansicht maximieren bzw. zurück (auch: Doppelklick auf seinen Kopf) |
 | `Strg+F2` | Druckvorschau (`Esc` schließt sie) |
 | `Strg+P` | Drucken |
 | `Strg+Umschalt+P` | Druckvorschau mit dem Fokus in der Seiteneinrichtung |

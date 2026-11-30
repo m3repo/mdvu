@@ -290,12 +290,13 @@ Links inside documents work as you'd expect: a relative link to another `.md` fi
 
 ## Views and windows
 
-The document area shows the document in two views; the stylesheet, the print preview and the settings open their own windows:
+The document area shows the document in two views, or both side by side; the stylesheet, the print preview and the settings open their own windows:
 
 | View | Shortcut | What it's for |
 |---|---|---|
 | **Markdown** | `Ctrl+1` | the rendered document — the normal view |
 | **Source** | `Ctrl+2` | the raw Markdown text, syntax-highlighted, read-only |
+| **Document and source** | `Ctrl+3` | both side by side; search and zoom act on the pane with the focus, `Ctrl+Shift+Space` or a double-click on a pane header maximizes it |
 | **CSS** | *View → CSS* | your own stylesheet in an editor window, see [Customizing the display](#customizing-the-display) |
 | **Print preview** | `Ctrl+F2` | the paginated document as it will print, in its own window |
 | **Settings** | `Ctrl+,` | one window for all document windows, see [Settings](#settings) |
@@ -538,6 +539,8 @@ mdVü has a few deliberate hard limits. They exist so that an unusual file canno
 | `Ctrl+,` | Settings |
 | `Ctrl+1` | Markdown view |
 | `Ctrl+2` | Source view |
+| `Ctrl+3` | Document and source side by side |
+| `Ctrl+Shift+Space` | Maximize the active pane of the side-by-side view, or restore it (also: double-click its header) |
 | `Ctrl+F2` | Print preview (`Esc` closes it) |
 | `Ctrl+P` | Print |
 | `Ctrl+Shift+P` | Print preview with the focus in the page setup strip |
