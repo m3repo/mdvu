@@ -554,13 +554,15 @@ mdVü has a few deliberate hard limits. They exist so that an unusual file canno
 ```
 mdvu.exe "C:\Notes\Readme.md"     open a file
 mdvu.exe "C:\Notes"               open a folder
+mdvu.exe /print "Readme.md"       open the print preview
+mdvu.exe /pdf "Readme.md"         export as PDF (with a save dialog)
 mdvu.exe -accepteula              accept the license non-interactively
 mdvu.exe /convert page.html       convert an HTML file to Markdown, no window
 ```
 
 The first parameter may be a file or a folder; a file is opened, a folder shown in the folder view. This is also the mechanism behind the Explorer file association.
 
-If mdVü is already running, a file or folder may go to the open window instead — see *mdVü already running* under [Opening files](#opening-files) and the `open/…` settings. `/print` and `/pdf` always run in a process of their own, so a script can wait for them.
+If mdVü is already running, a file or folder may go to the open window instead — see *mdVü already running* under [Opening files](#opening-files) and the `open/…` settings. `/print` and `/pdf` always start an mdVü of their own, even if one is already running; they are what *Print with mdVü* and *Export as PDF with mdVü* in the Explorer context menu call. `/pdf` asks for the target in a save dialog and closes the window afterwards – so it is not suited for creating PDFs unattended in a script.
 
 `/convert` writes the Markdown file next to the HTML file (`page.md`), or to the path given as a second parameter, and then ends without opening a window: exit code 0 means converted, 1 the conversion failed, 2 the call was incomplete or the file is missing. A `mdvu-converter.yaml` next to the HTML file applies as in the menu command — see [Converting an HTML file to Markdown](#converting-an-html-file-to-markdown). The converter is a preview; the switch may change or be removed. mdVü is a window program, so a script should wait for it explicitly, for example `Start-Process mdvu.exe -ArgumentList '/convert','page.html' -Wait -PassThru` in PowerShell.
 

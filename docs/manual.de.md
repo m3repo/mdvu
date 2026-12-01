@@ -554,13 +554,15 @@ mdVü hat einige bewusst gesetzte harte Grenzen. Sie sorgen dafür, dass eine un
 ```
 mdvu.exe "C:\Notizen\Liesmich.md"   Datei öffnen
 mdvu.exe "C:\Notizen"               Ordner öffnen
+mdvu.exe /print "Liesmich.md"       Druckvorschau öffnen
+mdvu.exe /pdf "Liesmich.md"         als PDF exportieren (mit Speichern-Dialog)
 mdvu.exe -accepteula                Lizenz ohne Rückfrage bestätigen
 mdvu.exe /convert seite.html        HTML-Datei nach Markdown wandeln, ohne Fenster
 ```
 
 Der erste Parameter darf eine Datei oder ein Ordner sein; eine Datei wird geöffnet, ein Ordner in der Ordneransicht gezeigt. Auf diesem Weg funktioniert auch die Explorer-Verknüpfung.
 
-Läuft mdVü schon, kann eine Datei oder ein Ordner stattdessen im offenen Fenster landen — siehe *mdVü läuft schon* unter [Dateien öffnen](#dateien-öffnen) und die Einstellungen `open/…`. `/print` und `/pdf` laufen immer in einem eigenen Prozess, ein Skript kann also auf sie warten.
+Läuft mdVü schon, kann eine Datei oder ein Ordner stattdessen im offenen Fenster landen — siehe *mdVü läuft schon* unter [Dateien öffnen](#dateien-öffnen) und die Einstellungen `open/…`. `/print` und `/pdf` starten immer ein eigenes mdVü, auch wenn schon eines läuft; sie stehen hinter *Print with mdVü* und *Export as PDF with mdVü* im Kontextmenü des Explorers. `/pdf` fragt im Speichern-Dialog nach dem Ziel und schließt das Fenster danach – zum unbeaufsichtigten Erzeugen von PDFs in einem Skript eignet es sich deshalb nicht.
 
 `/convert` schreibt die Markdown-Datei neben die HTML-Datei (`seite.md`) oder an den Pfad, der als zweiter Parameter angegeben ist, und endet dann, ohne ein Fenster zu öffnen: Exitcode 0 heißt gewandelt, 1 Wandlung fehlgeschlagen, 2 Aufruf unvollständig oder Datei fehlt. Eine `mdvu-converter.yaml` neben der HTML-Datei gilt wie beim Menübefehl – siehe [HTML-Datei nach Markdown wandeln](#html-datei-nach-markdown-wandeln). Der Wandler ist eine Vorschau; der Schalter kann sich ändern oder entfallen. mdVü ist ein Fensterprogramm; ein Skript sollte deshalb ausdrücklich darauf warten, in PowerShell etwa mit `Start-Process mdvu.exe -ArgumentList '/convert','seite.html' -Wait -PassThru`.
 
