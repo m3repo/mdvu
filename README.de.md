@@ -70,6 +70,8 @@ Mit [Chocolatey](https://community.chocolatey.org/packages/mdvu): `choco install
 
 ## Rückmeldungen
 
+**Gefällt Ihnen mdVü?** Dann freue ich mich über einen Stern hier auf GitHub (Knopf ★ *Star* oben auf dieser Seite) und darüber, wenn Sie es anderen empfehlen, die mit Markdown arbeiten — so wird ein kostenloses Programm am ehesten gefunden.
+
 Das Programm wird kostenlos und „wie besehen“ („AS IS“) bereitgestellt — siehe [LICENSE](LICENSE.md).
 
 Rückmeldungen sind willkommen: was sich falsch anfühlt, was fehlt, was kaputtgeht. Für alles Reproduzierbare bitte ein [Issue anlegen](https://github.com/m3repo/mdvu/issues) — dann sehen es andere mit. Für Absturzprotokolle (`mdvu.crash.log`, wird neben der EXE abgelegt) oder Dinge, die nicht öffentlich stehen sollen, geht eine Mail an `mdView@outlook.de` (die Adresse stammt noch aus der Zeit vor der Umbenennung und funktioniert weiterhin).
