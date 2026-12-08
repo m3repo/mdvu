@@ -4,7 +4,7 @@
 
 All notable changes to mdVü are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions are `Major.Minor.Patch`, and the fourth number in the file version of the EXE is the build counter.
 
-## [1.2.0-beta.1]
+## [1.2.0-beta.1] — 2026-12-08
 
 A preview of 1.2: mdVü is now a 64-bit program, and a lot changed under the hood. Please report anything odd at [Issues](https://github.com/m3repo/mdvu/issues).
 
