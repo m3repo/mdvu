@@ -56,7 +56,7 @@ Das Handbuch steckt außerdem im Programm: Taste `F1`.
 
 ## Voraussetzungen
 
-- Windows 10 oder 11 (64-Bit-Windows, 32-Bit-Anwendung)
+- Windows 10 oder 11, 64 Bit (ab 1.2 eine 64-Bit-Anwendung, bis 1.1 eine 32-Bit-Anwendung)
 - Kein .NET, kein Visual-C++-Redistributable, kein WebView2 — die EXE bringt alles mit
 - Rund 15 MB Plattenplatz
 

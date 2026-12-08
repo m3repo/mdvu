@@ -57,7 +57,7 @@ The manual also ships inside the program: press `F1`.
 
 ## Requirements
 
-- Windows 10 or 11 (64-bit Windows, 32-bit application)
+- Windows 10 or 11, 64-bit (from 1.2 a 64-bit application; up to 1.1 a 32-bit one)
 - No .NET, no Visual C++ redistributable, no WebView2 — the EXE is self-contained
 - Roughly 15 MB of disk space
 

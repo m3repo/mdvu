@@ -4,12 +4,37 @@
 
 Hier stehen alle nennenswerten Änderungen an mdVü. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/); Versionen sind `Major.Minor.Patch`, die vierte Stelle in der Dateiversion der EXE ist der Build-Zähler.
 
-## [Unreleased]
+## [1.2.0-beta.1]
+
+Eine Vorschau auf 1.2: mdVü ist jetzt ein 64-Bit-Programm, und unter der Haube hat sich viel geändert. Bitte melden Sie Auffälliges unter [Issues](https://github.com/m3repo/mdvu/issues).
+
+> [!WARNING]
+> **Zum Ausprobieren der Beta bitte das portable ZIP nehmen** (`mdvu-1.2.0-beta.1-portable.zip`): in einen eigenen Ordner entpacken; es hält seine Einstellungen dort und lässt eine installierte 1.1 unberührt.
+>
+> **Das Setup ersetzt eine installierte 1.1.** Zurück geht es nur, indem Sie die Beta deinstallieren und 1.1 neu installieren. Außerdem **verschiebt** der erste Start der Beta – installiert oder als einzelne EXE ohne das portable ZIP – **die Einstellungen dauerhaft** von `%APPDATA%\m3Works\mdVu` nach `%APPDATA%\m3worksde\mdVu` (siehe *Geändert*). mdVü 1.1 findet sie dort nicht mehr und startet mit Standardeinstellungen; den Ordner von Hand zurückzuschieben stellt sie wieder her.
+
+### Neu
+
+- **Dokument und Quelltext nebeneinander** (`Strg+3`): beide scrollen gemeinsam (*Ansicht → Dokument und Quelltext koppeln*), und *Im Quelltext zeigen* / *Im Dokument zeigen* im Rechtsklick-Menü holt den markierten Text auf der anderen Seite ins Bild. `Strg+Umsch+Leertaste` oder ein Doppelklick auf den Kopf eines Bereichs maximiert eine Seite. Siehe [Ansichten und Fenster](docs/manual.de.md#ansichten-und-fenster).
+- **Vergleich nebeneinander:** ein Vergleich kann die frühere Fassung links und die aktuelle rechts zeigen, gemeinsam scrollend, mit Suche und der Lese-Einheit *Änderungen* auf beiden Seiten.
+- **In Ordneransicht und Gliederung einfach lostippen:** die Markierung springt zum nächsten sichtbaren passenden Eintrag, Treffer sind hervorgehoben, `F3` geht weiter. `Strg+Q` filtert nur die aktuelle Ebene (den Ordner, in dem Sie stehen, bzw. eine Ebene von Überschriften). Siehe [Ordneransicht und Suche](docs/manual.de.md#ordneransicht-und-suche).
+- **Tabellen kopieren:** ein Knopf *Kopieren* an jeder Tabelle (Markdown, Text mit Tabulatoren, HTML), dieselben Einträge im Rechtsklick-Menü; `Strg+C` auf einer Auswahl in einer Tabelle kopiert die Zellen als Text mit Tabulatoren und als HTML-Tabelle.
+- **Ordneransicht beliebig tief:** Ordner lassen sich ohne Tiefengrenze aufklappen. Außerhalb von Vault oder Repository reichen Suche und Filter zwei Ebenen tief; *Alle Ebenen durchsuchen* hebt das auf, *Immer alle Ebenen prüfen* im Kontextmenü eines Ordners (Einstellung `folderTree/fullDepth`) dauerhaft. Der Windows-Ordner und versteckte Systemordner bleiben ausgeblendet (`folderTree/hideSystem`).
+- **Engere Suchbereiche:** *Schnell öffnen* (`Strg+O`) und *Suchen in Dateien* (`Strg+Umsch+F`) beginnen bei den Dateien, die die gefilterte Ordneransicht zeigt (solange sie gefiltert ist), dann beim Ordner der Seite, dann bei Vault oder Repository, dann bei allen Favoriten — jedes weitere Drücken erweitert.
+- **Kompakte Bilder im PDF:** Fotos, die viel feiner sind als auf der Seite nötig, werden beim Export auf 150 dpi verkleinert (`print/pdfImageDpi`); der Druck auf Papier bleibt unberührt. Siehe [Drucken und PDF](docs/manual.de.md#drucken-und-pdf).
+- **Bilder im Rechtsklick-Menü:** Pfad kopieren, im Explorer zeigen, mit einem anderen Programm öffnen.
 
 ### Geändert
 
-- **Druckvorschau, CSS und Einstellungen in eigenen Fenstern** statt als Ansicht im Dokumentbereich. Die Druckvorschau (`Strg+F2`) baut sich nach Änderungen am Dokument oder Stylesheet neu auf und merkt sich den Zoom selbst; die Einstellung `print/previewZoom` entfällt. Das Stylesheet (*Ansicht → CSS*) wird im Editor-Fenster bearbeitet und nach einer kurzen Tipp-Pause angewandt, `Strg+S` speichert. Für alle Dokumentfenster gibt es ein gemeinsames Einstellungsfenster. Die Kürzel `Strg+3` (Druckvorschau, weiter über `Strg+F2`) und `Strg+4` (CSS) entfallen.
+- **64 Bit:** mdVü ist jetzt ein 64-Bit-Programm und braucht ein 64-Bit-Windows 10 oder 11. Der Installer aktualisiert eine vorhandene Installation an Ort und Stelle.
+- **Schnellerer Start:** ein Dokument steht in etwa der halben Zeit, und das Fenster erscheint auf einen Schlag, statt erst weiß aufzublitzen. Die Programmdatei ist etwa ein Fünftel kleiner.
+- **Druckvorschau, CSS und Einstellungen in eigenen Fenstern** statt als Ansicht im Dokumentbereich. Die Druckvorschau (`Strg+F2`) baut sich nach Änderungen am Dokument oder Stylesheet neu auf und merkt sich den Zoom selbst; die Einstellung `print/previewZoom` entfällt. Außerhalb von 100 % wird sie so scharf gezeichnet wie der Druck. Das Stylesheet (*Ansicht → CSS*) wird im Editor-Fenster bearbeitet und nach einer kurzen Tipp-Pause angewandt, `Strg+S` speichert. Für alle Dokumentfenster gibt es ein gemeinsames Einstellungsfenster. `Strg+3` zeigt jetzt Dokument und Quelltext nebeneinander, `Strg+4` entfällt.
+- **Zoom je Ansicht:** Dokument und Quelltext behalten ihren eigenen Zoom; der Zoom-Chip in der Statuszeile gehört zur Ansicht, in der Sie gerade sind.
 - **Einstellungsordner umgezogen** von `%APPDATA%\m3Works\mdVu` nach `%APPDATA%\m3worksde\mdVu` (Lizenz-Bestätigung: `HKCU\Software\m3worksde\mdVu`). mdVü verschiebt den Ordner beim ersten Start und übernimmt die Lizenz-Bestätigung; zu tun ist nichts. Der Emoji-Cache baut sich neu auf.
+
+### Behoben
+
+- **Remotedesktop:** weniger Flackern beim Zeichnen über RDP und auf Terminalservern.
 
 ## [1.1.0] — 2026-11-21
 

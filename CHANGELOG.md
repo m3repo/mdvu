@@ -4,12 +4,37 @@
 
 All notable changes to mdVü are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions are `Major.Minor.Patch`, and the fourth number in the file version of the EXE is the build counter.
 
-## [Unreleased]
+## [1.2.0-beta.1]
+
+A preview of 1.2: mdVü is now a 64-bit program, and a lot changed under the hood. Please report anything odd at [Issues](https://github.com/m3repo/mdvu/issues).
+
+> [!WARNING]
+> **For trying out the beta, please use the portable ZIP** (`mdvu-1.2.0-beta.1-portable.zip`): unpack it into a folder of its own; it keeps its settings there and leaves an installed 1.1 untouched.
+>
+> **The setup replaces an installed 1.1.** Going back means uninstalling the beta and installing 1.1 again. In addition, the first start of the beta – installed, or the bare EXE without the portable ZIP – **moves the settings for good** from `%APPDATA%\m3Works\mdVu` to `%APPDATA%\m3worksde\mdVu` (see *Changed*). mdVü 1.1 no longer finds them there and starts with default settings; moving the folder back by hand restores them.
+
+### Added
+
+- **Document and source side by side** (`Ctrl+3`): both scroll together (*View → Couple document and source*), and *Show in source* / *Show in document* in the right-click menu brings the selected text into view on the other side. `Ctrl+Shift+Space` or a double-click on a pane header maximizes one side. See [Views and windows](docs/manual.md#views-and-windows).
+- **Comparing side by side:** a comparison can show the earlier version on the left and the current one on the right, scrolling together, with search and the reading unit *Changes* on both sides.
+- **Just start typing in the folder view or outline:** the selection jumps to the next visible matching entry, matches are highlighted, `F3` goes on. `Ctrl+Q` filters only the current level (the folder you are in, or one level of headings). See [Folder view and search](docs/manual.md#folder-view-and-search).
+- **Copying tables:** a *Copy* button on every table (Markdown, tab-separated text, HTML), the same entries in the right-click menu; `Ctrl+C` on a selection inside a table copies the cells as text with tabs and as an HTML table.
+- **Folder view as deep as you like:** folders expand without a depth limit. Outside a vault or repository, search and filter look two levels deep; *Search all levels* lifts that, and *Always scan all levels* in the context menu of a folder (setting `folderTree/fullDepth`) lifts it for good. The Windows folder and hidden system folders stay hidden (`folderTree/hideSystem`).
+- **Narrower search areas:** *Quick open* (`Ctrl+O`) and *Search in files* (`Ctrl+Shift+F`) start with the files the filtered folder view shows (while it is filtered), then the folder of the page, then vault or repository, then all favorites — each further press widens.
+- **Compact images in PDF:** photos much finer than they appear on the page are reduced to 150 dpi when exporting (`print/pdfImageDpi`); printing on paper is not affected. See [Printing and PDF](docs/manual.md#printing-and-pdf).
+- **Images in the right-click menu:** copy path, show in Explorer, open with another program.
 
 ### Changed
 
-- **Print preview, CSS and settings in their own windows** instead of views in the document area. The print preview (`Ctrl+F2`) rebuilds after changes to the document or stylesheet and remembers its zoom by itself; the setting `print/previewZoom` is gone. The stylesheet (*View → CSS*) is edited in an editor window and applied after a short pause in typing, `Ctrl+S` saves. All document windows share one settings window. The shortcuts `Ctrl+3` (print preview, still on `Ctrl+F2`) and `Ctrl+4` (CSS) are gone.
+- **64-bit:** mdVü is now a 64-bit program and needs 64-bit Windows 10 or 11. The installer updates an existing installation in place.
+- **Faster start:** a document shows up in about half the time, and the window appears in one go instead of flashing white first. The program file is about a fifth smaller.
+- **Print preview, CSS and settings in their own windows** instead of views in the document area. The print preview (`Ctrl+F2`) rebuilds after changes to the document or stylesheet and remembers its zoom by itself; the setting `print/previewZoom` is gone. At zoom levels other than 100 % it is drawn as sharply as the print. The stylesheet (*View → CSS*) is edited in an editor window and applied after a short pause in typing, `Ctrl+S` saves. All document windows share one settings window. `Ctrl+3` now shows document and source side by side, `Ctrl+4` is gone.
+- **Zoom per view:** document and source text keep their own zoom; the zoom chip in the status bar belongs to the view you are in.
 - **Settings folder moved** from `%APPDATA%\m3Works\mdVu` to `%APPDATA%\m3worksde\mdVu` (license acknowledgement: `HKCU\Software\m3worksde\mdVu`). mdVü moves the folder on the first start and keeps the license acknowledgement; nothing needs to be done. The emoji cache is rebuilt.
+
+### Fixed
+
+- **Remote desktop:** less flicker when drawing over RDP and on terminal servers.
 
 ## [1.1.0] — 2026-11-21
 
