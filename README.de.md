@@ -87,7 +87,7 @@ mdVü ist ein Ein-Personen-Projekt, und KI-Werkzeuge gehören zum täglichen Han
 
 ## mdVü unterstützen
 
-Wenn Ihnen mdVü nützt, helfen ein ⭐ **Stern** für dieses Repository oder eine Empfehlung an Kollegen sehr — so finden andere das Programm. Vielen Dank!
+Wenn Ihnen mdVü gefällt, freue ich mich über einen ⭐ **Stern** für dieses Repository — oder empfehlen Sie es einem Freund oder Kollegen weiter. Das hilft dem Projekt sehr. Vielen Dank!
 
 ## Lizenzen
 
