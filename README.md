@@ -71,8 +71,6 @@ Using [Chocolatey](https://community.chocolatey.org/packages/mdvu)? `choco insta
 
 ## Feedback
 
-**Like mdVü?** Please give it a star here on GitHub (the ★ *Star* button at the top of this page) and tell others who work with Markdown about it — that is what helps a free program most to be found.
-
 The program is provided free of charge and "AS IS" — see [LICENSE](LICENSE.md).
 
 Feedback is genuinely welcome: what feels wrong, what is missing, what breaks. Please [open an issue](https://github.com/m3repo/mdvu/issues) for anything reproducible — that way other users see it too. For crash logs (`mdvu.crash.log`, written next to the EXE) or anything you'd rather not post publicly, mail to `mdView@outlook.de` (the address predates the rename and still works).
@@ -87,6 +85,10 @@ Feedback is genuinely welcome: what feels wrong, what is missing, what breaks. P
 ## AI assistance
 
 mdVü is a one-person project, and AI tools are part of the everyday toolchain — they help with parts of the source code, with text, and with some of the graphics. Nothing ships unread: the design decisions are mine, and everything in the program and in this documentation is reviewed and maintained by hand.
+
+## Support mdVü
+
+If mdVü is useful to you, a ⭐ **star** on this repository or a mention to a colleague helps a lot — that is how others find it. Thank you!
 
 ## Licensing
 
