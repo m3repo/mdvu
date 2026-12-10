@@ -8,7 +8,7 @@
 
 Genau dafür ist mdVü gebaut.
 
-**[Neueste Version herunterladen](https://github.com/m3repo/mdvu/releases/latest)** — kostenlos · Windows 10/11 · Installer, einzelne signierte `mdvu.exe` oder portables ZIP
+**[Neueste Version herunterladen](https://github.com/m3repo/mdvu/releases/latest)** — kostenlos · Windows 10/11 · Installer, einzelne signierte `mdvu.exe` oder portables ZIP · [mehr auf der Website](https://smart-software-tools.com/de/mdvue/)
 
 ![Durchblättern eines Obsidian-Vaults in mdVü: Callouts, Bilder und Diagramme, jede Notiz sofort da](docs/img/mdvu-folder-walkthrough.gif)
 
@@ -52,7 +52,7 @@ Genau dafür ist mdVü gebaut.
 | [Beispieldateien](samples/) | Markdown-Dateien zum Ausprobieren, darunter eine Schau des Syntax-Highlightings |
 | [Änderungsverlauf](CHANGELOG.de.md) | Was sich von Version zu Version geändert hat |
 
-Das Handbuch steckt außerdem im Programm: Taste `F1`.
+Das Handbuch steckt außerdem im Programm: Taste `F1`. Es steht auch [online auf der Website](https://smart-software-tools.com/de/mdvue/manual/).
 
 ## Voraussetzungen
 
@@ -88,6 +88,10 @@ mdVü ist ein Ein-Personen-Projekt, und KI-Werkzeuge gehören zum täglichen Han
 ## mdVü unterstützen
 
 Wenn Ihnen mdVü gefällt, freue ich mich über einen ⭐ **Stern** für dieses Repository — oder empfehlen Sie es einem Freund oder Kollegen weiter. Das hilft dem Projekt sehr. Vielen Dank!
+
+## Weitere Werkzeuge
+
+mdVü gehört zu den [Smart Software Tools](https://smart-software-tools.com/de/) — auf der Website stehen die anderen Werkzeuge desselben Autors, etwa pdfMole und binMole.
 
 ## Lizenzen
 

@@ -8,7 +8,7 @@
 
 That's what mdVü is built for.
 
-**[Download the latest release](https://github.com/m3repo/mdvu/releases/latest)** — free · Windows 10/11 · installer, single signed `mdvu.exe` or portable ZIP
+**[Download the latest release](https://github.com/m3repo/mdvu/releases/latest)** — free · Windows 10/11 · installer, single signed `mdvu.exe` or portable ZIP · [more on the website](https://smart-software-tools.com/mdvue/)
 
 ![Leafing through an Obsidian vault in mdVü: callouts, pictures and charts, every note there at once](docs/img/mdvu-folder-walkthrough.gif)
 
@@ -53,7 +53,7 @@ That's what mdVü is built for.
 | [Sample files](samples/) | Markdown files to try things out with, including a syntax-highlighting showcase |
 | [Changelog](CHANGELOG.md) | What changed between versions |
 
-The manual also ships inside the program: press `F1`.
+The manual also ships inside the program: press `F1`. It is also [online on the website](https://smart-software-tools.com/mdvue/manual/).
 
 ## Requirements
 
@@ -89,6 +89,10 @@ mdVü is a one-person project, and AI tools are part of the everyday toolchain �
 ## Support mdVü
 
 If mdVü is useful to you, a ⭐ **star** on this repository or a mention to a colleague helps a lot — that is how others find it. Thank you!
+
+## More tools
+
+mdVü is one of the [Smart Software Tools](https://smart-software-tools.com/) — the website lists the other tools by the same author, such as pdfMole and binMole.
 
 ## Licensing
 
