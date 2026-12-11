@@ -12,3 +12,6 @@
 
 # Chocolatey-Paketvorlage: nicht in "git archive" (Doku im Setup)
 packaging/ export-ignore
+
+# Scoop-Bucket (scoop bucket add mdvu https://github.com/m3repo/mdvu): nicht in "git archive"
+bucket/ export-ignore
