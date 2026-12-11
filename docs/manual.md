@@ -13,6 +13,7 @@ This is the extended manual for readers who want the whole picture, including in
 - [Portable use](#portable-use)
 - [The window at a glance](#the-window-at-a-glance)
 - [Opening files](#opening-files)
+- [PDF files](#pdf-files)
 - [Seeing what changed](#seeing-what-changed)
 - [Folder view and search](#folder-view-and-search)
 - [Outline](#outline)
@@ -83,7 +84,7 @@ The window has no classic menu bar — the **main menu sits in the title bar** (
 
 Below that, the window is split:
 
-- **left, top:** the **folder view** — the current folder as a tree, `.md` files only
+- **left, top:** the **folder view** — the current folder as a tree, Markdown and PDF files only
 - **left, bottom:** the **outline** of the open document — all headings as a tree
 - **right, top:** the **path bar** with the location of the current file
 - **right, centre:** the **document**
@@ -97,7 +98,7 @@ The header of each pane carries small icons on the right: a **magnifier** search
 
 There are several ways to open a file:
 
-- **Drag & drop:** drop an `.md` file or a whole **folder** onto the window. A folder opens in the folder view and shows its folder page. If you drop several things at once, a file takes precedence over a folder.
+- **Drag & drop:** drop an `.md` or `.pdf` file or a whole **folder** onto the window. A folder opens in the folder view and shows its folder page. If you drop several things at once, a file takes precedence over a folder.
 - **Quick open** with `Ctrl+O`: a strip appears below the path bar, as with the search. Type part of a file name, of an alias (`aliases` in the frontmatter, as in Obsidian) or of a folder name — the matches appear in a list below, best first; folders are marked with 📁, the folder of each match is shown on the right. Choosing a folder **steps into it** right in the list: a header line shows where you are, below come its subfolders and files; typing now searches only inside this folder (also further down), `Backspace` in the empty field goes one level up. With the setting `quickOpen/folder = open`, a folder opens as folder page instead, ready for the keyboard (arrow keys from link to link). Folders count if they contain Markdown files (also further down). `↓` moves into the list, `↑`/`↓` choose, `Enter` opens (from the input field: the first match); `Esc` in the list returns to the input field, a second `Esc` closes. Several words must all match, in any order; if nothing matches the name, mdVü also tries the folder names and, as a last resort, the letters in order (`mdrd` finds `mdvu-readme`). It starts with the **folder of the current document** and its subfolders — or, while the folder view is **filtered** (its search, the clock, `Ctrl+Q`), with just what the filtered folder view shows. Press `Ctrl+O` once more (or click the button on the right of the strip) to widen the area step by step: the folder of the document, its whole **vault** or **repository** (otherwise the folder of the folder view), **all favorites** — and from the last one back to the first. The areas are the same as in [search in files](#search-in-files). With the field empty, the list shows the files you opened last.
 - **Open dialog** with `Ctrl+Shift+O`.
 - **Start page** (*File → Start page*): the files you opened last and your favorites, one click away. As soon as you have opened a file once, mdVü starts with this page; the welcome page of the first start is in the *Help* menu.
@@ -112,6 +113,20 @@ There are several ways to open a file:
 If the displayed file is changed by another program, mdVü reloads it automatically and shows what changed — see [Seeing what changed](#seeing-what-changed); the scroll position is preserved. `F5` reloads manually and shows the plain document. Files that appear in or disappear from the current folder show up in the tree without a manual refresh; this works recursively, for subfolders too.
 
 Very large files are loaded up to a limit of **50 MB** — a banner at the top of the document indicates that only the beginning is shown. See [Limits](#limits).
+
+## PDF files
+
+mdVü shows PDF files in a view of its own, right in the window — no need to switch to another program. A PDF opens like any other file: from the folder view, with quick open (`Ctrl+O`), the open dialog, drag & drop, the command line or a link in a document, also a Wikilink such as `[[report.pdf]]` in a vault. A link can name a page: `[manual](manual.pdf#page=12)`. Opening a PDF from a document needs no confirmation, because no other program is started.
+
+- **Reading:** the pages are shown one below the other. Scroll with the mouse wheel, the arrow keys, `Page Up`/`Page Down`, `Space`/`Shift+Space`, `Home` and `End`. The status bar shows the current page as `3 / 40`.
+- **Zoom:** `Ctrl+Plus`/`Ctrl+Minus`/`Ctrl+0` or `Ctrl`+mouse wheel; the zoom chip in the status bar also offers *Page width* and *Whole page*.
+- **Back and forward** return to the page and position you left, as in a document.
+- **Encrypted PDFs** ask for the password. It is only kept in memory while the file is open, never saved.
+- **Printing:** `Ctrl+P` passes the PDF to its default application for printing. *Export as PDF* is not available while a PDF is shown.
+- **Changes on disk:** if the PDF is changed by another program, mdVü reloads it and stays on the same page.
+- **Folder view:** PDF files are listed next to the Markdown files; the setting `folderTree/showPdf` (*Settings → Folder tree → Show PDF files*) hides them. Quick open and search in files find PDFs by name, path, date, size and your own tags — not yet by their text.
+
+Searching for text inside a PDF is not possible yet; it is planned.
 
 ## Seeing what changed
 
@@ -142,7 +157,7 @@ Comparing needs the whole document: very large files (over 2 MB of text) are sho
 
 ## Folder view and search
 
-The folder view shows the folder of the current document, filtered to `*.md`. It is not a vault and not a workspace: it's simply the folder you are in, and it follows you as you navigate. You can expand the tree as deep as you like. Inside an Obsidian vault or a Git repository mdVü checks every folder in advance for Markdown files and hides the empty ones. Elsewhere it looks only two levels ahead, so that opening something like `C:\` doesn't scan the whole drive. A folder without Markdown files within those two levels therefore stays in the tree and looks like any other; expanding it makes mdVü check it more closely. If nothing turns up, it appears greyed out without an expand arrow. The tree search and the *recently changed* filter also stop two levels below the opened folder there — except on the way to files whose change mdVü has just seen. While you search or filter, a note below the header of the folder view says so; *Search all levels* lifts the limit until you open another folder. To lift it for good, choose *Always scan all levels* in the context menu of a folder, or list folders in the setting `folderTree/fullDepth` (paths separated by semicolons): when the folder view shows such a folder or one inside it, mdVü checks, searches and watches it at all levels, just like a vault. Choose the entry again to remove the folder; on a subfolder of a listed folder it appears ticked and greyed out. Changes on disk are watched in the whole tree inside a vault, a repository or a favorite folder; elsewhere only in the folders you have expanded and in the folder of the open file.
+The folder view shows the folder of the current document, filtered to Markdown files (`*.md`) and PDF files. It is not a vault and not a workspace: it's simply the folder you are in, and it follows you as you navigate. You can expand the tree as deep as you like. Inside an Obsidian vault or a Git repository mdVü checks every folder in advance for Markdown files and hides the empty ones. Elsewhere it looks only two levels ahead, so that opening something like `C:\` doesn't scan the whole drive. A folder without Markdown files within those two levels therefore stays in the tree and looks like any other; expanding it makes mdVü check it more closely. If nothing turns up, it appears greyed out without an expand arrow. The tree search and the *recently changed* filter also stop two levels below the opened folder there — except on the way to files whose change mdVü has just seen. While you search or filter, a note below the header of the folder view says so; *Search all levels* lifts the limit until you open another folder. To lift it for good, choose *Always scan all levels* in the context menu of a folder, or list folders in the setting `folderTree/fullDepth` (paths separated by semicolons): when the folder view shows such a folder or one inside it, mdVü checks, searches and watches it at all levels, just like a vault. Choose the entry again to remove the folder; on a subfolder of a listed folder it appears ticked and greyed out. Changes on disk are watched in the whole tree inside a vault, a repository or a favorite folder; elsewhere only in the folders you have expanded and in the folder of the open file.
 
 **Recently changed.** A coloured dot behind a file shows how long ago it was changed — red within 10 minutes, orange within an hour, yellow within a day, grey within a week. A folder shows the dot of the most recently changed file inside it, even when it is collapsed. The dots update while mdVü is open, also for changes made by other programs, and a file that has just been changed or added lights up briefly. The clock ⏱ in the header of the folder view filters the tree: show only files changed in the last 10 or 30 minutes, the last hour, 24 hours, 3 days, week, month, 3 months or year. The filter stays on while you search the folder view or open another folder; it is not kept for the next start.
 
@@ -334,7 +349,7 @@ If a file lies in an **Obsidian vault** (a folder containing `.obsidian`), mdVü
 
 The status bar shows where a file lives: **Obs** for an Obsidian vault, **Git** for a Git repository, **Obs/Git** if both share the same folder. A click opens that folder in the folder view.
 
-**Wikilinks** such as `[[Note]]` and embeds such as `![[picture.png]]` are resolved inside a vault the way Obsidian does it: by name, anywhere in the vault. `[[Note#Heading]]` opens the note and jumps to the heading — so does a Markdown link like `[details](note.md#installation)`. A link to a picture or a PDF, such as `[[photo.jpg]]`, opens the file in its default application after a confirmation; it does not become part of the back/forward history. See [Markdown support](markdown-support.md#wikilinks) for the details.
+**Wikilinks** such as `[[Note]]` and embeds such as `![[picture.png]]` are resolved inside a vault the way Obsidian does it: by name, anywhere in the vault. `[[Note#Heading]]` opens the note and jumps to the heading — so does a Markdown link like `[details](note.md#installation)`. A link to a picture, such as `[[photo.jpg]]`, opens the file in its default application after a confirmation; it does not become part of the back/forward history. A PDF opens in mdVü's own view (see [PDF files](#pdf-files)). See [Markdown support](markdown-support.md#wikilinks) for the details.
 
 ## Converting an HTML file to Markdown
 
@@ -476,6 +491,7 @@ The settings worth knowing about (`settings.yaml`):
 | `folderTree/hideSystem` | hide the Windows folder and hidden system folders at the root of a drive (`$Recycle.Bin`, `System Volume Information` …) in the folder view and don't scan them. `true` (default) or `false` |
 | `folderTree/fullDepth` | folders the folder view checks, searches and watches at all levels, like a vault — paths separated by semicolons, e.g. `C:\Notes;D:\Projects`. Applies to a listed folder and every folder inside it. Also set from the context menu of a folder (*Always scan all levels*). Default empty |
 | `folderTree/hideDot` | hide files and folders whose name starts with a dot (`.git`, `.obsidian`, `.trash` …) in the folder view; mdVü then doesn't look inside them either, which keeps large vaults and repositories fast. `true` (default) or `false`. Takes effect on the next start |
+| `folderTree/showPdf` | show PDF files in the folder view next to the Markdown files; mdVü opens them in its own view. `true` (default) or `false` |
 | `appearance/language` | language of the user interface: `system` (default, follows Windows), `en`, `de` or `fr`; takes effect after a restart |
 | `appearance/theme`, `appearance/mode` | named stylesheet and light/dark/system — written by the Dark Mode command |
 | `print/paper` | paper size: `A3`, `A4` (default), `A5`, `A6`, `Letter`, `Legal` — written by the page setup strip |

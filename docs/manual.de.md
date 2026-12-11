@@ -13,6 +13,7 @@ Dies ist das ausführliche Handbuch für alle, die das ganze Bild wollen — sam
 - [Portabel nutzen](#portabel-nutzen)
 - [Das Fenster im Überblick](#das-fenster-im-überblick)
 - [Dateien öffnen](#dateien-öffnen)
+- [PDF-Dateien](#pdf-dateien)
 - [Sehen, was sich geändert hat](#sehen-was-sich-geändert-hat)
 - [Ordneransicht und Suche](#ordneransicht-und-suche)
 - [Gliederung](#gliederung)
@@ -83,7 +84,7 @@ Das Fenster hat keine klassische Menüleiste — das **Hauptmenü sitzt in der T
 
 Darunter ist das Fenster geteilt:
 
-- **links oben:** die **Ordneransicht** — der aktuelle Ordner als Baum, nur `.md`-Dateien
+- **links oben:** die **Ordneransicht** — der aktuelle Ordner als Baum, nur Markdown- und PDF-Dateien
 - **links unten:** die **Gliederung** des geöffneten Dokuments — alle Überschriften als Baum
 - **rechts oben:** die **Pfadleiste** mit dem Ort der aktuellen Datei
 - **rechts in der Mitte:** das **Dokument**
@@ -97,7 +98,7 @@ Im Kopf jedes Bereichs stehen rechts kleine Symbole: die **Lupe** sucht in diese
 
 Es gibt mehrere Wege, eine Datei zu öffnen:
 
-- **Drag & Drop:** eine `.md`-Datei oder einen ganzen **Ordner** auf das Fenster ziehen. Ein Ordner wird in der Ordneransicht geöffnet und zeigt seine Ordnerseite. Wird mehreres zugleich fallengelassen, hat eine Datei Vorrang vor einem Ordner.
+- **Drag & Drop:** eine `.md`- oder `.pdf`-Datei oder einen ganzen **Ordner** auf das Fenster ziehen. Ein Ordner wird in der Ordneransicht geöffnet und zeigt seine Ordnerseite. Wird mehreres zugleich fallengelassen, hat eine Datei Vorrang vor einem Ordner.
 - **Schnell öffnen** mit `Strg+O`: wie bei der Suche erscheint unter der Pfadleiste eine Leiste. Tippen Sie einen Teil eines Dateinamens, eines Alias (`aliases` im Frontmatter, wie in Obsidian) oder eines Ordnernamens — die Treffer erscheinen darunter in einer Liste, die besten zuerst; Ordner tragen ein 📁, rechts steht jeweils der Ordner des Treffers. Wählen Sie einen Ordner, **betreten** Sie ihn direkt in der Liste: eine Kopfzeile zeigt, wo Sie sind, darunter stehen seine Unterordner und Dateien; Tippen sucht jetzt nur in diesem Ordner (auch tiefer), `Backspace` im leeren Feld geht eine Ebene hoch. Mit der Einstellung `quickOpen/folder = open` öffnet ein Ordner stattdessen als Ordnerseite, gleich bereit für die Tastatur (Pfeiltasten von Link zu Link). Ordner zählen, wenn darin (auch tiefer) Markdown-Dateien liegen. `↓` wechselt in die Liste, `↑`/`↓` wählen, `Enter` öffnet (im Eingabefeld: den ersten Treffer); `Esc` in der Liste springt zurück ins Eingabefeld, ein zweites `Esc` schließt. Mehrere Wörter müssen alle passen, in beliebiger Reihenfolge; passt nichts zum Namen, prüft mdVü auch die Ordnernamen und zuletzt die Buchstaben der Reihe nach (`mdrd` findet `mdvu-readme`). Gesucht wird zuerst im **Ordner des aktuellen Dokuments** samt Unterordnern — oder, solange die Ordneransicht **gefiltert** ist (ihre Suche, die Uhr, `Strg+Q`), nur in dem, was die gefilterte Ordneransicht zeigt. Jedes weitere `Strg+O` (oder der Knopf rechts in der Leiste) erweitert den Bereich Stufe für Stufe: Ordner des Dokuments, sein ganzer **Vault** bzw. sein **Repository** (sonst der Ordner der Ordneransicht), **alle Favoriten** — und von der letzten Stufe wieder zur ersten. Die Bereiche sind dieselben wie bei der [Suche in Dateien](#suchen-in-dateien). Bei leerem Feld zeigt die Liste die zuletzt geöffneten Dateien.
 - **Öffnen-Dialog** mit `Strg+Umschalt+O`.
 - **Startseite** (*Datei → Startseite*): die zuletzt geöffneten Dateien und Ihre Favoriten, je einen Klick entfernt. Sobald Sie einmal eine Datei geöffnet haben, startet mdVü mit dieser Seite; die Willkommensseite des Erststarts steht im Menü *Hilfe*.
@@ -112,6 +113,20 @@ Es gibt mehrere Wege, eine Datei zu öffnen:
 Wird die angezeigte Datei von einem anderen Programm geändert, lädt mdVü sie automatisch neu und zeigt, was sich geändert hat — siehe [Sehen, was sich geändert hat](#sehen-was-sich-geändert-hat); die Scrollposition bleibt erhalten. `F5` lädt von Hand neu und zeigt das Dokument ohne Änderungen. Dateien, die im aktuellen Ordner hinzukommen oder verschwinden, erscheinen im Baum ohne manuelles Auffrischen; das gilt rekursiv, also auch für Unterordner.
 
 Sehr große Dateien werden bis zu einer Grenze von **50 MB** geladen — ein Banner am Dokumentanfang weist darauf hin, dass nur der Anfang angezeigt wird. Siehe [Grenzen](#grenzen).
+
+## PDF-Dateien
+
+mdVü zeigt PDF-Dateien in einer eigenen Ansicht direkt im Fenster — ohne Wechsel in ein anderes Programm. Ein PDF öffnet wie jede andere Datei: aus der Ordneransicht, mit Schnell öffnen (`Strg+O`), dem Öffnen-Dialog, per Drag & Drop, über die Kommandozeile oder einen Link im Dokument, im Vault auch als Wikilink wie `[[bericht.pdf]]`. Ein Link kann eine Seite nennen: `[Handbuch](handbuch.pdf#page=12)`. Ein PDF aus einem Dokument heraus öffnet ohne Rückfrage, weil dabei kein anderes Programm startet.
+
+- **Lesen:** Die Seiten stehen untereinander. Geblättert wird mit dem Mausrad, den Pfeiltasten, `Bild↑`/`Bild↓`, `Leertaste`/`Umschalt+Leertaste`, `Pos1` und `Ende`. Die Statuszeile zeigt die aktuelle Seite als `3 / 40`.
+- **Zoom:** `Strg+Plus`/`Strg+Minus`/`Strg+0` oder `Strg`+Mausrad; der Zoom-Chip in der Statuszeile bietet außerdem *Seitenbreite* und *Ganze Seite*.
+- **Zurück und Vor** führen wie bei Dokumenten auf die Seite und an die Stelle, die Sie verlassen haben.
+- **Verschlüsselte PDFs** fragen nach dem Passwort. Es bleibt nur im Speicher, solange die Datei offen ist, und wird nie gespeichert.
+- **Drucken:** `Strg+P` gibt das PDF zum Drucken an seine Standardanwendung. *Als PDF exportieren* steht nicht zur Verfügung, solange ein PDF angezeigt wird.
+- **Änderungen auf der Platte:** Ändert ein anderes Programm das PDF, lädt mdVü es neu und bleibt auf derselben Seite.
+- **Ordneransicht:** PDF-Dateien stehen neben den Markdown-Dateien; die Einstellung `folderTree/showPdf` (*Einstellungen → Ordnerbaum → PDF-Dateien anzeigen*) blendet sie aus. Schnell öffnen und Suchen in Dateien finden PDFs über Name, Pfad, Datum, Größe und eigene Tags — über ihren Text noch nicht.
+
+Die Suche nach Text in einem PDF gibt es noch nicht; sie ist geplant.
 
 ## Sehen, was sich geändert hat
 
@@ -142,7 +157,7 @@ Der Vergleich braucht das ganze Dokument: sehr große Dateien (über 2 MB Text) 
 
 ## Ordneransicht und Suche
 
-Die Ordneransicht zeigt den Ordner des aktuellen Dokuments, gefiltert auf `*.md`. Sie ist kein Vault und kein Workspace: es ist schlicht der Ordner, in dem man gerade ist, und sie folgt der Navigation. Der Baum lässt sich beliebig tief aufklappen. In einem Obsidian-Vault oder Git-Repository prüft mdVü jeden Ordner vorab auf Markdown-Dateien und blendet leere aus. Sonst schaut es nur zwei Ebenen voraus — damit etwa `C:\` nicht das ganze Laufwerk durchsucht. Ein Ordner ohne Markdown-Dateien in diesen zwei Ebenen bleibt deshalb stehen und sieht aus wie jeder andere; erst beim Aufklappen prüft mdVü ihn genauer. Findet sich nichts, erscheint er blass und ohne Aufklapppfeil. Auch die Baumsuche und der Filter *zuletzt geändert* gehen dort nur zwei Ebenen unter den geöffneten Ordner — außer zu Dateien, deren Änderung mdVü gerade beobachtet hat. Solange gesucht oder gefiltert wird, sagt das ein Hinweis unter dem Kopf der Ordneransicht; *Alle Ebenen durchsuchen* hebt die Grenze bis zum nächsten Ordnerwechsel auf. Dauerhaft geht das über *Immer alle Ebenen prüfen* im Kontextmenü eines Ordners oder über die Einstellung `folderTree/fullDepth` (Pfade, durch Semikolon getrennt): Zeigt die Ordneransicht einen solchen Ordner oder einen darin, prüft, durchsucht und beobachtet mdVü ihn auf allen Ebenen wie einen Vault. Ein zweiter Klick auf den Eintrag trägt den Ordner wieder aus; an einem Unterordner eines eingetragenen Ordners erscheint er abgehakt und grau. Änderungen auf der Platte beobachtet mdVü in einem Vault, Repository oder Favoriten-Ordner im ganzen Baum, sonst nur in den aufgeklappten Ordnern und im Ordner der offenen Datei.
+Die Ordneransicht zeigt den Ordner des aktuellen Dokuments, gefiltert auf Markdown-Dateien (`*.md`) und PDF-Dateien. Sie ist kein Vault und kein Workspace: es ist schlicht der Ordner, in dem man gerade ist, und sie folgt der Navigation. Der Baum lässt sich beliebig tief aufklappen. In einem Obsidian-Vault oder Git-Repository prüft mdVü jeden Ordner vorab auf Markdown-Dateien und blendet leere aus. Sonst schaut es nur zwei Ebenen voraus — damit etwa `C:\` nicht das ganze Laufwerk durchsucht. Ein Ordner ohne Markdown-Dateien in diesen zwei Ebenen bleibt deshalb stehen und sieht aus wie jeder andere; erst beim Aufklappen prüft mdVü ihn genauer. Findet sich nichts, erscheint er blass und ohne Aufklapppfeil. Auch die Baumsuche und der Filter *zuletzt geändert* gehen dort nur zwei Ebenen unter den geöffneten Ordner — außer zu Dateien, deren Änderung mdVü gerade beobachtet hat. Solange gesucht oder gefiltert wird, sagt das ein Hinweis unter dem Kopf der Ordneransicht; *Alle Ebenen durchsuchen* hebt die Grenze bis zum nächsten Ordnerwechsel auf. Dauerhaft geht das über *Immer alle Ebenen prüfen* im Kontextmenü eines Ordners oder über die Einstellung `folderTree/fullDepth` (Pfade, durch Semikolon getrennt): Zeigt die Ordneransicht einen solchen Ordner oder einen darin, prüft, durchsucht und beobachtet mdVü ihn auf allen Ebenen wie einen Vault. Ein zweiter Klick auf den Eintrag trägt den Ordner wieder aus; an einem Unterordner eines eingetragenen Ordners erscheint er abgehakt und grau. Änderungen auf der Platte beobachtet mdVü in einem Vault, Repository oder Favoriten-Ordner im ganzen Baum, sonst nur in den aufgeklappten Ordnern und im Ordner der offenen Datei.
 
 **Zuletzt geändert.** Ein farbiger Punkt hinter einer Datei zeigt, wie lange die letzte Änderung her ist — rot bis 10 Minuten, orange bis eine Stunde, gelb bis ein Tag, grau bis eine Woche. Ein Ordner zeigt den Punkt der zuletzt geänderten Datei darin, auch wenn er zugeklappt ist. Die Punkte gehen mit, solange mdVü offen ist, auch bei Änderungen durch andere Programme, und eine eben geänderte oder neue Datei leuchtet kurz auf. Die Uhr ⏱ im Kopf der Ordneransicht filtert den Baum: nur Dateien zeigen, die in den letzten 10 oder 30 Minuten, der letzten Stunde, den letzten 24 Stunden, 3 Tagen, der letzten Woche, im letzten Monat, in den letzten 3 Monaten oder im letzten Jahr geändert wurden. Der Filter bleibt beim Suchen in der Ordneransicht und beim Wechsel in einen anderen Ordner eingeschaltet; beim nächsten Start ist er wieder aus.
 
@@ -334,7 +349,7 @@ Liegt eine Datei in einem **Obsidian-Vault** (ein Ordner mit `.obsidian`), über
 
 Die Statuszeile zeigt, wo eine Datei liegt: **Obs** für einen Obsidian-Vault, **Git** für ein Git-Repository, **Obs/Git**, wenn beide denselben Ordner haben. Ein Klick öffnet diesen Ordner in der Ordneransicht.
 
-**Wikilinks** wie `[[Notiz]]` und Einbettungen wie `![[bild.png]]` löst mdVü in einem Vault auf wie Obsidian: über den Namen, irgendwo im Vault. `[[Notiz#Überschrift]]` öffnet die Notiz und springt zur Überschrift — ebenso ein Markdown-Link wie `[Details](notiz.md#installation)`. Ein Link auf ein Bild oder ein PDF, etwa `[[foto.jpg]]`, öffnet die Datei nach einer Rückfrage in ihrer Standardanwendung; in den Verlauf (Zurück/Vor) kommt sie nicht. Einzelheiten stehen in der [Markdown-Referenz](markdown-support.de.md#wikilinks).
+**Wikilinks** wie `[[Notiz]]` und Einbettungen wie `![[bild.png]]` löst mdVü in einem Vault auf wie Obsidian: über den Namen, irgendwo im Vault. `[[Notiz#Überschrift]]` öffnet die Notiz und springt zur Überschrift — ebenso ein Markdown-Link wie `[Details](notiz.md#installation)`. Ein Link auf ein Bild, etwa `[[foto.jpg]]`, öffnet die Datei nach einer Rückfrage in ihrer Standardanwendung; in den Verlauf (Zurück/Vor) kommt sie nicht. Ein PDF öffnet in der eigenen Ansicht von mdVü (siehe [PDF-Dateien](#pdf-dateien)). Einzelheiten stehen in der [Markdown-Referenz](markdown-support.de.md#wikilinks).
 
 ## HTML-Datei nach Markdown wandeln
 
@@ -476,6 +491,7 @@ Die Einstellungen, die man kennen sollte (`settings.yaml`):
 | `folderTree/hideSystem` | den Windows-Ordner und versteckte Systemordner an der Laufwerkswurzel (`$Recycle.Bin`, `System Volume Information` …) in der Ordneransicht ausblenden und nicht durchsuchen. `true` (Standard) oder `false` |
 | `folderTree/fullDepth` | Ordner, die die Ordneransicht wie einen Vault auf allen Ebenen prüft, durchsucht und beobachtet — Pfade durch Semikolon getrennt, z.B. `C:\Notizen;D:\Projekte`. Gilt für jeden eingetragenen Ordner und alles darin. Auch über das Kontextmenü eines Ordners (*Immer alle Ebenen prüfen*). Standard leer |
 | `folderTree/hideDot` | Dateien und Ordner, deren Name mit einem Punkt beginnt (`.git`, `.obsidian`, `.trash` …), in der Ordneransicht ausblenden; mdVü schaut dann auch nicht hinein, das hält große Vaults und Repositories schnell. `true` (Standard) oder `false`. Wirkt beim nächsten Start |
+| `folderTree/showPdf` | PDF-Dateien in der Ordneransicht neben den Markdown-Dateien zeigen; mdVü öffnet sie in seiner eigenen Ansicht. `true` (Standard) oder `false` |
 | `appearance/language` | Sprache der Oberfläche: `system` (Vorgabe, folgt Windows), `en`, `de` oder `fr`; gilt nach einem Neustart |
 | `appearance/theme`, `appearance/mode` | benanntes Stylesheet und hell/dunkel/System — wird vom Dark-Mode-Befehl geschrieben |
 | `print/paper` | Papierformat: `A3`, `A4` (Standard), `A5`, `A6`, `Letter`, `Legal` — wird von der Seiteneinrichtung geschrieben |
