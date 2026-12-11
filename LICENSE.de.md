@@ -26,6 +26,12 @@ Die Weitergabe des unveränderten Programms ist erlaubt, sofern alle mitgeliefer
 
 Eine Veränderung, Umbenennung, Dekompilierung, Zurückentwicklung, kommerzielle Weiterverwertung oder Einbindung in andere Produkte ist ohne ausdrückliche Zustimmung des Autors nicht gestattet, soweit dies gesetzlich zulässig ist.
 
+### Beta-Versionen
+
+*Zusätzlich für Vorschau-Versionen (Beta); das Programm zeigt diesen Abschnitt nur in solchen Versionen.*
+
+Vorschau-Versionen (Beta) dienen zum Testen und Ausprobieren. Funktionen können unvollständig sein, sich ohne Ankündigung ändern oder wegfallen; Fehlfunktionen sind nicht auszuschließen. Die nachfolgenden Hinweise zu Gewährleistung und Haftung gelten für Vorschau-Versionen in besonderem Maße.
+
 ### Gewährleistung und Haftung
 
 Dieses Programm wird „wie besehen“ („AS IS“) bereitgestellt.
@@ -45,6 +51,20 @@ Unberührt bleiben zwingende gesetzliche Haftungstatbestände, insbesondere die 
 Dieses Programm enthält die folgenden Komponenten Dritter. Sie bleiben Eigentum ihrer jeweiligen Autoren und unterliegen ihren Original-Lizenzen, die nachfolgend wiedergegeben bzw. verlinkt sind.
 
 <!-- third-party:begin: generated from m3/licences by makelicence, do not edit by hand -->
+| | Komponente | Lizenz |
+|---|---|---|
+| 1 | Bootstrap Icons | MIT-Lizenz |
+| 2 | SynEdit | Mozilla Public License 1.1 |
+| 3 | Virtual TreeView | Mozilla Public License 1.1 |
+| 4 | Image32 / Clipper2 | Boost Software License 1.0 |
+| 5 | PCRE | BSD-Lizenz (PCRE) |
+| 6 | Independent JPEG Group (libjpeg) | Lizenz der Independent JPEG Group |
+| 7 | zlib | zlib-Lizenz |
+| 8 | jpx-pascal (JPEG-2000-Decoder) / pdf.js | Apache License 2.0 |
+| 9 | Adobe Glyph List | BSD-Lizenz mit 3 Klauseln (Adobe) |
+
+Die Lizenzbedingungen stehen, wie von den Lizenzgebern vorgesehen, im englischen Originalwortlaut; maßgeblich ist allein dieser.
+
 ### 1. Bootstrap Icons
 
 Icons aus der Sammlung „Bootstrap Icons“ (https://icons.getbootstrap.com, Quelle: https://github.com/twbs/icons). Bootstrap Icons stehen unter der MIT-Lizenz; für sie gilt der folgende englische Originaltext (allein rechtlich maßgeblich):

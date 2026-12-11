@@ -26,6 +26,12 @@ Redistribution of the unmodified program is permitted, provided that all accompa
 
 Modification, renaming, decompilation, reverse engineering, commercial exploitation, or incorporation into other products is not permitted without the express consent of the author, to the extent legally permissible.
 
+### Beta Versions
+
+*Additionally for preview (beta) versions; the program shows this section only in such versions.*
+
+Preview (beta) versions are intended for testing and evaluation. Features may be incomplete, subject to change, or removed without notice; malfunctions cannot be ruled out. The following notes on warranty and liability apply to preview versions in particular.
+
 ### Warranty and Liability
 
 This program is provided "AS IS".
@@ -45,6 +51,20 @@ Mandatory statutory liability remains unaffected, in particular liability for in
 This program includes the following third-party components. They remain the property of their respective authors and are subject to their original licenses, which are reproduced or referenced below.
 
 <!-- third-party:begin: generated from m3/licences by makelicence, do not edit by hand -->
+| | Component | Licence |
+|---|---|---|
+| 1 | Bootstrap Icons | MIT License |
+| 2 | SynEdit | Mozilla Public License 1.1 |
+| 3 | Virtual TreeView | Mozilla Public License 1.1 |
+| 4 | Image32 / Clipper2 | Boost Software License 1.0 |
+| 5 | PCRE | BSD licence (PCRE) |
+| 6 | Independent JPEG Group (libjpeg) | Independent JPEG Group licence |
+| 7 | zlib | zlib licence |
+| 8 | jpx-pascal (JPEG 2000 decoder) / pdf.js | Apache License 2.0 |
+| 9 | Adobe Glyph List | BSD 3-Clause licence (Adobe) |
+
+As intended by the licensors, their licence terms are reproduced below in the original wording.
+
 ### 1. Bootstrap Icons
 
 Icons from the Bootstrap Icons collection (https://icons.getbootstrap.com, source: https://github.com/twbs/icons), licensed under the MIT License:
