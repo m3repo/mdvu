@@ -18,6 +18,7 @@ Rechtlich maßgeblich ist die englische Fassung in [LICENSE](LICENSE.md); diese 
 
 ## A. Programm-Lizenz (`mdvu.exe`)
 
+<!-- general:begin: generated from m3/licences/_general.*.md by makelicence, do not edit by hand -->
 ### Lizenz
 
 Dieses Programm darf kostenlos genutzt werden.
@@ -26,11 +27,11 @@ Die Weitergabe des unveränderten Programms ist erlaubt, sofern alle mitgeliefer
 
 Eine Veränderung, Umbenennung, Dekompilierung, Zurückentwicklung, kommerzielle Weiterverwertung oder Einbindung in andere Produkte ist ohne ausdrückliche Zustimmung des Autors nicht gestattet, soweit dies gesetzlich zulässig ist.
 
-### Beta-Versionen
+### Beta-Version
 
 *Zusätzlich für Vorschau-Versionen (Beta); das Programm zeigt diesen Abschnitt nur in solchen Versionen.*
 
-Vorschau-Versionen (Beta) dienen zum Testen und Ausprobieren. Funktionen können unvollständig sein, sich ohne Ankündigung ändern oder wegfallen; Fehlfunktionen sind nicht auszuschließen. Die nachfolgenden Hinweise zu Gewährleistung und Haftung gelten für Vorschau-Versionen in besonderem Maße.
+Dieses Programm ist eine Vorschau-Version (Beta) zum Testen und Ausprobieren. Funktionen können unvollständig sein, sich ohne Ankündigung ändern oder wegfallen; Fehlfunktionen sind nicht auszuschließen. Die nachfolgenden Hinweise zu Gewährleistung und Haftung gelten für diese Vorschau-Version in besonderem Maße.
 
 ### Gewährleistung und Haftung
 
@@ -40,9 +41,11 @@ Es wird keine Gewährleistung dafür übernommen, dass das Programm fehlerfrei, 
 
 Vor der Verwendung mit wichtigen oder produktiven Daten sollten geeignete Sicherungen erstellt werden.
 
-Soweit gesetzlich zulässig, ist die Haftung des Autors für Schäden ausgeschlossen, die direkt oder indirekt durch die Nutzung oder Nichtnutzbarkeit dieses Programms entstehen. Dies gilt insbesondere für Datenverlust, Betriebsunterbrechungen, entgangenen Gewinn oder sonstige Folgeschäden.
+Soweit gesetzlich zulässig, ist die Haftung des Autors für Schäden ausgeschlossen, die direkt oder indirekt durch die Nutzung oder Nichtnutzbarkeit dieses Programms entstehen.
+Dies gilt insbesondere für Datenverlust, Betriebsunterbrechungen, entgangenen Gewinn oder sonstige Folgeschäden.
 
 Unberührt bleiben zwingende gesetzliche Haftungstatbestände, insbesondere die Haftung für Vorsatz und grobe Fahrlässigkeit sowie für Schäden aus der Verletzung von Leben, Körper oder Gesundheit.
+<!-- general:end -->
 
 ---
 
