@@ -124,9 +124,10 @@ mdVü shows PDF files in a view of its own, right in the window — no need to s
 - **Encrypted PDFs** ask for the password. It is only kept in memory while the file is open, never saved.
 - **Printing:** `Ctrl+P` passes the PDF to its default application for printing. *Export as PDF* is not available while a PDF is shown.
 - **Changes on disk:** if the PDF is changed by another program, mdVü reloads it and stays on the same page.
-- **Folder view:** PDF files are listed next to the Markdown files; the setting `folderTree/showPdf` (*Settings → Folder tree → Show PDF files*) hides them. Quick open and search in files find PDFs by name, path, date, size and your own tags — not yet by their text.
-
-Searching for text inside a PDF is not possible yet; it is planned.
+- **Folder view:** PDF files are listed next to the Markdown files; the setting `folderTree/showPdf` (*Settings → Folder tree → Show PDF files*) hides them.
+- **Searching:** `Ctrl+F` searches the text of the PDF, `F3` and `Shift+F3` step through the hits, which are highlighted on the page. The search starts at the current page; while mdVü is still reading the pages, the counter shows a `+` (`3/17+`). The term is taken literally, as in a document, until it contains a condition from the search syntax or a capital `OR`/`NOT`: `invoice pages:1-3` only on pages 1 to 3, `invoice fontsize:>=14` only in large print, `invoice style:bold` only in bold text.
+- **Selecting and copying:** drag over text with the left mouse button to select it; dragging over an empty area moves the page. A double-click selects a word, a triple-click a paragraph, `Shift`+click extends the selection; dragging after a double- or triple-click goes word by word or paragraph by paragraph. `Ctrl+A` selects all pages, `Ctrl+C` or the context menu copies. Headers and footers the PDF marks as such are left out, unless the selection lies entirely inside them. *Mark up to here* and *Mark from here* in the context menu extend the selection to the place you right-clicked.
+- **Search in files** also searches the text of PDFs, see *Search in files*.
 
 ## Seeing what changed
 
@@ -193,7 +194,7 @@ Note on the print preview: it searches what has actually been paginated. Documen
 
 ## Search in files
 
-`Ctrl+Shift+F` opens a strip that searches **all Markdown files** of an area at once. There are two areas; the button next to the search field shows the current one:
+`Ctrl+Shift+F` opens a strip that searches **all Markdown and PDF files** of an area at once. There are two areas; the button next to the search field shows the current one:
 
 | Area | What it covers |
 |---|---|
@@ -224,6 +225,10 @@ Large folders are searched in the background: the list grows while you read, and
 
 mdVü searches **the text you see** — in files exactly as in the document, so both count the same hits: front matter (properties) is included and marked as such in the list, but `%%comments%%`, link targets and Markdown markup are not. Obsidian's own search does find comments. Hidden folders (starting with a dot, like `.obsidian` or `.git`) are skipped, and only `*.md` files are searched.
 
+**PDF files** are searched by their text as well. A hit shows its page (`p. 12`) instead of a line number, and the link opens the PDF at exactly that hit. PDFs without readable text (scanned pages without a text layer) and password-protected ones are listed under *Not searched*, with the reason. Reading PDFs takes much longer than Markdown files: if you search the same PDFs often, turn on *Settings → Search in files → Remember the text of PDFs* (`search/pdfTextCache`, off by default). mdVü then keeps the text it has read in a cache on this computer — unencrypted in your user profile, at most 200 MB, never for password-protected PDFs — and later searches are fast. If reading PDFs takes a few seconds while the setting is off, the result list and the strip point to it.
+
+Conditions such as `pages:`, `role:` or `fontsize:` apply to the hits of the search terms next to them, not to the file. Markdown files have no pages, so these conditions find nothing in them. In PDFs, `line:( … )` means the same paragraph; `section:( … )` finds nothing in PDFs yet.
+
 ### Search syntax
 
 Several words find files that contain **all** of them, in any order. The syntax follows Obsidian and GitHub:
@@ -242,6 +247,10 @@ Several words find files that contain **all** of them, in any order. The syntax 
 | `file:readme`, `path:2026` | the file name or path contains it (`file:=readme.md`: exactly) |
 | `content:invoice` | only in the text, not in the file name |
 | `line:(invoice open)` | both words in the same line; `section:( … )` in the same section (from a heading to the next) |
+| `invoice pages:1-3` | in PDFs: hits on pages 1 to 3 only; also `pages:-5` (up to page 5), `pages:9-`, `pages:last2`, `pages:1-3,7` |
+| `invoice role:heading` | in PDFs: hits in headings; also `body`, `footnote`, `header`, `footer` |
+| `invoice fontsize:>=14` | in PDFs: hits in print of at least 14 pt; `relsize:>=1.2` compares with the body text, `style:bold`, `font:helvetica` |
+| `page:(invoice reminder)` | in PDFs: both words on the same page |
 | `modified:>=-7d` | changed in the last seven days; also `modified:2026-10` (in October), `modified:<2026`, `modified:2026-01..2026-03`, `created:` |
 | `size:>1mb` | larger than 1 MB; `size:10kb..1mb` for a range |
 | `[status]` | the frontmatter has the property *status* |
@@ -492,6 +501,7 @@ The settings worth knowing about (`settings.yaml`):
 | `folderTree/fullDepth` | folders the folder view checks, searches and watches at all levels, like a vault — paths separated by semicolons, e.g. `C:\Notes;D:\Projects`. Applies to a listed folder and every folder inside it. Also set from the context menu of a folder (*Always scan all levels*). Default empty |
 | `folderTree/hideDot` | hide files and folders whose name starts with a dot (`.git`, `.obsidian`, `.trash` …) in the folder view; mdVü then doesn't look inside them either, which keeps large vaults and repositories fast. `true` (default) or `false`. Takes effect on the next start |
 | `folderTree/showPdf` | show PDF files in the folder view next to the Markdown files; mdVü opens them in its own view. `true` (default) or `false` |
+| `search/pdfTextCache` | keep the text that search in files reads from PDFs in a cache on this computer (at most 200 MB, unencrypted in your user profile, never for password-protected PDFs): `false` (default) or `true` |
 | `appearance/language` | language of the user interface: `system` (default, follows Windows), `en`, `de` or `fr`; takes effect after a restart |
 | `appearance/theme`, `appearance/mode` | named stylesheet and light/dark/system — written by the Dark Mode command |
 | `print/paper` | paper size: `A3`, `A4` (default), `A5`, `A6`, `Letter`, `Legal` — written by the page setup strip |

@@ -4,6 +4,25 @@
 
 All notable changes to mdVü are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions are `Major.Minor.Patch`, and the fourth number in the file version of the EXE is the build counter.
 
+## [1.2.0-beta.2] — 2026-12-15
+
+The second preview of 1.2 brings PDF files into mdVü. Everything said about Beta 1 below still applies — **for trying out the beta, please use the portable ZIP** (`mdvu-1.2.0-beta.2-portable.zip`). Please report anything odd at [Issues](https://github.com/m3repo/mdvu/issues).
+
+### Added
+
+- **PDF files in mdVü:** PDFs open in a view of their own, right in the window — from the folder view, quick open, drag & drop, the command line or a link (also `[[report.pdf]]` in a vault, and `#page=12`). Zoom, back and forward to the same page, encrypted PDFs, reload when the file changes. The folder view lists PDFs next to the Markdown files (`folderTree/showPdf`). See [PDF files](docs/manual.md#pdf-files).
+- **Searching in a PDF:** `Ctrl+F` and `F3` find text in the open PDF, the hits are highlighted on the page. Conditions narrow the hits: `invoice pages:1-3`, `fontsize:>=14`, `style:bold`.
+- **Selecting and copying text in a PDF** with the mouse: double-click for a word, triple-click for a paragraph, `Shift`+click, `Ctrl+A` for all pages, `Ctrl+C`. Headers and footers the PDF marks as such are left out.
+- **Search in files reads PDFs:** hits show their page and open the PDF at exactly that hit. New conditions for hits in PDFs: `pages:`, `role:heading` (also `body`, `footnote`, `header`, `footer`), `fontsize:`, `relsize:`, `style:`, `font:` and `page:( … )` for words on the same page. *Remember the text of PDFs* (`search/pdfTextCache`, off by default) keeps the text in a cache on your computer, so that repeated searches are fast. See [Search in files](docs/manual.md#search-in-files).
+
+### Changed
+
+- **License text:** the list of third-party components is now generated from the program itself and starts with an overview.
+
+### Fixed
+
+- Closing mdVü while a search in files was running could crash it.
+
 ## [1.2.0-beta.1] — 2026-12-08
 
 A preview of 1.2: mdVü is now a 64-bit program, and a lot changed under the hood. Please report anything odd at [Issues](https://github.com/m3repo/mdvu/issues).

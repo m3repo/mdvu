@@ -124,9 +124,10 @@ mdVü zeigt PDF-Dateien in einer eigenen Ansicht direkt im Fenster — ohne Wech
 - **Verschlüsselte PDFs** fragen nach dem Passwort. Es bleibt nur im Speicher, solange die Datei offen ist, und wird nie gespeichert.
 - **Drucken:** `Strg+P` gibt das PDF zum Drucken an seine Standardanwendung. *Als PDF exportieren* steht nicht zur Verfügung, solange ein PDF angezeigt wird.
 - **Änderungen auf der Platte:** Ändert ein anderes Programm das PDF, lädt mdVü es neu und bleibt auf derselben Seite.
-- **Ordneransicht:** PDF-Dateien stehen neben den Markdown-Dateien; die Einstellung `folderTree/showPdf` (*Einstellungen → Ordnerbaum → PDF-Dateien anzeigen*) blendet sie aus. Schnell öffnen und Suchen in Dateien finden PDFs über Name, Pfad, Datum, Größe und eigene Tags — über ihren Text noch nicht.
-
-Die Suche nach Text in einem PDF gibt es noch nicht; sie ist geplant.
+- **Ordneransicht:** PDF-Dateien stehen neben den Markdown-Dateien; die Einstellung `folderTree/showPdf` (*Einstellungen → Ordnerbaum → PDF-Dateien anzeigen*) blendet sie aus.
+- **Suchen:** `Strg+F` durchsucht den Text des PDFs, `F3` und `Umschalt+F3` gehen durch die Treffer, die auf der Seite hervorgehoben sind. Die Suche beginnt auf der aktuellen Seite; solange mdVü die Seiten noch liest, zeigt der Zähler ein `+` (`3/17+`). Der Begriff gilt wörtlich wie im Dokument, bis er eine Bedingung aus der Suchsyntax oder ein großgeschriebenes `OR`/`NOT` enthält: `rechnung pages:1-3` nur auf den Seiten 1 bis 3, `rechnung fontsize:>=14` nur in großer Schrift, `rechnung style:bold` nur in fettem Text.
+- **Markieren und kopieren:** Mit der linken Maustaste über Text ziehen markiert ihn; über einer leeren Fläche verschiebt Ziehen die Seite. Doppelklick markiert ein Wort, Dreifachklick einen Absatz, `Umschalt`+Klick erweitert die Auswahl; wer nach einem Doppel- oder Dreifachklick weiterzieht, markiert wort- bzw. absatzweise. `Strg+A` markiert alle Seiten, `Strg+C` oder das Kontextmenü kopiert. Kopf- und Fußzeilen, die das PDF als solche kennzeichnet, bleiben draußen, außer die Auswahl liegt ganz darin. *Bis hier markieren* und *Ab hier markieren* im Kontextmenü erweitern die Auswahl bis zur Stelle des Rechtsklicks.
+- **Suchen in Dateien** durchsucht auch den Text von PDFs, siehe *Suchen in Dateien*.
 
 ## Sehen, was sich geändert hat
 
@@ -193,7 +194,7 @@ Hinweis zur Druckvorschau: Sie durchsucht, was tatsächlich paginiert wurde. Dok
 
 ## Suchen in Dateien
 
-`Strg+Umschalt+F` öffnet einen Streifen, der **alle Markdown-Dateien** eines Bereichs auf einmal durchsucht. Es gibt zwei Bereiche; der Knopf neben dem Suchfeld zeigt den aktuellen:
+`Strg+Umschalt+F` öffnet einen Streifen, der **alle Markdown- und PDF-Dateien** eines Bereichs auf einmal durchsucht. Es gibt zwei Bereiche; der Knopf neben dem Suchfeld zeigt den aktuellen:
 
 | Bereich | Was er umfasst |
 |---|---|
@@ -224,6 +225,10 @@ Große Ordner werden im Hintergrund durchsucht: die Liste wächst, während Sie 
 
 mdVü durchsucht **den Text, den Sie sehen** — in Dateien genau wie im Dokument, beide zählen also dieselben Treffer: Frontmatter (Eigenschaften) gehört dazu und ist in der Liste gekennzeichnet, `%%Kommentare%%`, Linkziele und Markdown-Auszeichnung dagegen nicht. Die Suche in Obsidian findet Kommentare. Versteckte Ordner (mit Punkt am Anfang, etwa `.obsidian` oder `.git`) werden übersprungen, durchsucht werden nur `*.md`-Dateien.
 
+**PDF-Dateien** werden ebenfalls nach ihrem Text durchsucht. Ein Treffer zeigt seine Seite (`S. 12`) statt einer Zeilennummer, der Link öffnet das PDF genau an diesem Treffer. PDFs ohne lesbaren Text (gescannte Seiten ohne Textebene) und solche mit Passwort stehen unter *Nicht durchsucht*, mit dem Grund. Das Lesen von PDFs dauert viel länger als bei Markdown-Dateien: Wer dieselben PDFs öfter durchsucht, schaltet *Einstellungen → Suchen in Dateien → Text von PDFs merken* ein (`search/pdfTextCache`, Vorgabe aus). mdVü legt den gelesenen Text dann in einem Cache auf diesem Rechner ab — unverschlüsselt im Benutzerprofil, höchstens 200 MB, nie für PDFs mit Passwort —, und spätere Suchen sind schnell. Dauert das Lesen der PDFs einige Sekunden und ist die Einstellung aus, weisen Trefferliste und Streifen darauf hin.
+
+Bedingungen wie `pages:`, `role:` oder `fontsize:` gelten für die Treffer der Suchbegriffe daneben, nicht für die Datei. Markdown-Dateien haben keine Seiten; dort finden diese Bedingungen nichts. In PDFs heißt `line:( … )` derselbe Absatz; `section:( … )` findet in PDFs noch nichts.
+
 ### Suchsyntax
 
 Mehrere Wörter finden Dateien, die **alle** enthalten, in beliebiger Reihenfolge. Die Schreibweise folgt Obsidian und GitHub:
@@ -242,6 +247,10 @@ Mehrere Wörter finden Dateien, die **alle** enthalten, in beliebiger Reihenfolg
 | `file:readme`, `path:2026` | Dateiname bzw. Pfad enthält es (`file:=readme.md`: genau) |
 | `content:rechnung` | nur im Text, nicht im Dateinamen |
 | `line:(rechnung offen)` | beide Wörter in derselben Zeile; `section:( … )` im selben Abschnitt (von einer Überschrift bis zur nächsten) |
+| `rechnung pages:1-3` | in PDFs: nur Treffer auf den Seiten 1 bis 3; auch `pages:-5` (bis Seite 5), `pages:9-`, `pages:last2`, `pages:1-3,7` |
+| `rechnung role:heading` | in PDFs: Treffer in Überschriften; auch `body` (Fließtext), `footnote`, `header`, `footer` |
+| `rechnung fontsize:>=14` | in PDFs: Treffer in Schrift ab 14 pt; `relsize:>=1.2` vergleicht mit dem Fließtext, `style:bold`, `font:helvetica` |
+| `page:(rechnung mahnung)` | in PDFs: beide Wörter auf derselben Seite |
 | `modified:>=-7d` | in den letzten sieben Tagen geändert; auch `modified:2026-10` (im Oktober), `modified:<2026`, `modified:2026-01..2026-03`, `created:` |
 | `size:>1mb` | größer als 1 MB; `size:10kb..1mb` für einen Bereich |
 | `[status]` | das Frontmatter hat die Eigenschaft *status* |
@@ -492,6 +501,7 @@ Die Einstellungen, die man kennen sollte (`settings.yaml`):
 | `folderTree/fullDepth` | Ordner, die die Ordneransicht wie einen Vault auf allen Ebenen prüft, durchsucht und beobachtet — Pfade durch Semikolon getrennt, z.B. `C:\Notizen;D:\Projekte`. Gilt für jeden eingetragenen Ordner und alles darin. Auch über das Kontextmenü eines Ordners (*Immer alle Ebenen prüfen*). Standard leer |
 | `folderTree/hideDot` | Dateien und Ordner, deren Name mit einem Punkt beginnt (`.git`, `.obsidian`, `.trash` …), in der Ordneransicht ausblenden; mdVü schaut dann auch nicht hinein, das hält große Vaults und Repositories schnell. `true` (Standard) oder `false`. Wirkt beim nächsten Start |
 | `folderTree/showPdf` | PDF-Dateien in der Ordneransicht neben den Markdown-Dateien zeigen; mdVü öffnet sie in seiner eigenen Ansicht. `true` (Standard) oder `false` |
+| `search/pdfTextCache` | den Text, den Suchen in Dateien aus PDFs liest, in einem Cache auf diesem Rechner ablegen (höchstens 200 MB, unverschlüsselt im Benutzerprofil, nie für PDFs mit Passwort): `false` (Standard) oder `true` |
 | `appearance/language` | Sprache der Oberfläche: `system` (Vorgabe, folgt Windows), `en`, `de` oder `fr`; gilt nach einem Neustart |
 | `appearance/theme`, `appearance/mode` | benanntes Stylesheet und hell/dunkel/System — wird vom Dark-Mode-Befehl geschrieben |
 | `print/paper` | Papierformat: `A3`, `A4` (Standard), `A5`, `A6`, `Letter`, `Legal` — wird von der Seiteneinrichtung geschrieben |
