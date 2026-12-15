@@ -125,8 +125,8 @@ mdVü zeigt PDF-Dateien in einer eigenen Ansicht direkt im Fenster — ohne Wech
 - **Drucken:** `Strg+P` gibt das PDF zum Drucken an seine Standardanwendung. *Als PDF exportieren* steht nicht zur Verfügung, solange ein PDF angezeigt wird.
 - **Änderungen auf der Platte:** Ändert ein anderes Programm das PDF, lädt mdVü es neu und bleibt auf derselben Seite.
 - **Ordneransicht:** PDF-Dateien stehen neben den Markdown-Dateien; die Einstellung `folderTree/showPdf` (*Einstellungen → Ordnerbaum → PDF-Dateien anzeigen*) blendet sie aus.
-- **Suchen:** `Strg+F` durchsucht den Text des PDFs, `F3` und `Umschalt+F3` gehen durch die Treffer, die auf der Seite hervorgehoben sind. Die Suche beginnt auf der aktuellen Seite; solange mdVü die Seiten noch liest, zeigt der Zähler ein `+` (`3/17+`). Der Begriff gilt wörtlich wie im Dokument, bis er eine Bedingung aus der Suchsyntax oder ein großgeschriebenes `OR`/`NOT` enthält: `rechnung pages:1-3` nur auf den Seiten 1 bis 3, `rechnung fontsize:>=14` nur in großer Schrift, `rechnung style:bold` nur in fettem Text.
-- **Markieren und kopieren:** Mit der linken Maustaste über Text ziehen markiert ihn; über einer leeren Fläche verschiebt Ziehen die Seite. Doppelklick markiert ein Wort, Dreifachklick einen Absatz, `Umschalt`+Klick erweitert die Auswahl; wer nach einem Doppel- oder Dreifachklick weiterzieht, markiert wort- bzw. absatzweise. `Strg+A` markiert alle Seiten, `Strg+C` oder das Kontextmenü kopiert. Kopf- und Fußzeilen, die das PDF als solche kennzeichnet, bleiben draußen, außer die Auswahl liegt ganz darin. *Bis hier markieren* und *Ab hier markieren* im Kontextmenü erweitern die Auswahl bis zur Stelle des Rechtsklicks.
+- **Suchen:** `Strg+F` durchsucht den Text des PDFs, `F3` springt zum nächsten Treffer. Bedingungen aus der Suchsyntax gehen auch hier, z.B. `rechnung pages:1-3`.
+- **Markieren und kopieren:** Text mit der Maus markieren und mit `Strg+C` kopieren, wie in anderen PDF-Programmen.
 - **Suchen in Dateien** durchsucht auch den Text von PDFs, siehe *Suchen in Dateien*.
 
 ## Sehen, was sich geändert hat

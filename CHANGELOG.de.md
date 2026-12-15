@@ -11,9 +11,9 @@ Die zweite Vorschau auf 1.2 holt PDF-Dateien in mdVü. Alles, was unten zu Beta 
 ### Neu
 
 - **PDF-Dateien in mdVü:** PDFs öffnen in einer eigenen Ansicht direkt im Fenster — aus der Ordneransicht, mit Schnell öffnen, per Drag & Drop, über die Kommandozeile oder einen Link (im Vault auch `[[bericht.pdf]]`, dazu `#page=12`). Zoom, Zurück und Vor auf dieselbe Seite, verschlüsselte PDFs, Neuladen bei Änderung der Datei. Die Ordneransicht zeigt PDFs neben den Markdown-Dateien (`folderTree/showPdf`). Siehe [PDF-Dateien](docs/manual.de.md#pdf-dateien).
-- **Suchen im PDF:** `Strg+F` und `F3` finden Text im offenen PDF, die Treffer sind auf der Seite hervorgehoben. Bedingungen grenzen die Treffer ein: `rechnung pages:1-3`, `fontsize:>=14`, `style:bold`.
-- **Text im PDF markieren und kopieren** mit der Maus: Doppelklick für ein Wort, Dreifachklick für einen Absatz, `Umschalt`+Klick, `Strg+A` für alle Seiten, `Strg+C`. Kopf- und Fußzeilen, die das PDF als solche kennzeichnet, bleiben draußen.
-- **Suchen in Dateien liest PDFs:** Treffer zeigen ihre Seite und öffnen das PDF genau an diesem Treffer. Neue Bedingungen für Treffer in PDFs: `pages:`, `role:heading` (auch `body`, `footnote`, `header`, `footer`), `fontsize:`, `relsize:`, `style:`, `font:` und `page:( … )` für Wörter auf derselben Seite. *Text von PDFs merken* (`search/pdfTextCache`, Vorgabe aus) legt den Text in einem Cache auf Ihrem Rechner ab, damit wiederholte Suchen schnell sind. Siehe [Suchen in Dateien](docs/manual.de.md#suchen-in-dateien).
+- **Suchen im PDF** (`Strg+F`, `F3`), die Treffer sind auf der Seite hervorgehoben.
+- **Text im PDF markieren und kopieren** mit der Maus.
+- **Suchen in Dateien liest PDFs:** Treffer zeigen ihre Seite und öffnen das PDF genau an diesem Treffer. Bedingungen wie `pages:1-3` oder `role:heading` grenzen die Treffer ein. *Text von PDFs merken* (`search/pdfTextCache`, Vorgabe aus) legt den Text in einem Cache auf Ihrem Rechner ab, damit wiederholte Suchen schnell sind. Siehe [Suchen in Dateien](docs/manual.de.md#suchen-in-dateien).
 
 ### Geändert
 

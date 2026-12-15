@@ -125,8 +125,8 @@ mdVü shows PDF files in a view of its own, right in the window — no need to s
 - **Printing:** `Ctrl+P` passes the PDF to its default application for printing. *Export as PDF* is not available while a PDF is shown.
 - **Changes on disk:** if the PDF is changed by another program, mdVü reloads it and stays on the same page.
 - **Folder view:** PDF files are listed next to the Markdown files; the setting `folderTree/showPdf` (*Settings → Folder tree → Show PDF files*) hides them.
-- **Searching:** `Ctrl+F` searches the text of the PDF, `F3` and `Shift+F3` step through the hits, which are highlighted on the page. The search starts at the current page; while mdVü is still reading the pages, the counter shows a `+` (`3/17+`). The term is taken literally, as in a document, until it contains a condition from the search syntax or a capital `OR`/`NOT`: `invoice pages:1-3` only on pages 1 to 3, `invoice fontsize:>=14` only in large print, `invoice style:bold` only in bold text.
-- **Selecting and copying:** drag over text with the left mouse button to select it; dragging over an empty area moves the page. A double-click selects a word, a triple-click a paragraph, `Shift`+click extends the selection; dragging after a double- or triple-click goes word by word or paragraph by paragraph. `Ctrl+A` selects all pages, `Ctrl+C` or the context menu copies. Headers and footers the PDF marks as such are left out, unless the selection lies entirely inside them. *Mark up to here* and *Mark from here* in the context menu extend the selection to the place you right-clicked.
+- **Searching:** `Ctrl+F` searches the text of the PDF, `F3` goes to the next hit. Conditions from the search syntax work here too, e.g. `invoice pages:1-3`.
+- **Selecting and copying:** select text with the mouse and copy it with `Ctrl+C`, as in other PDF programs.
 - **Search in files** also searches the text of PDFs, see *Search in files*.
 
 ## Seeing what changed
