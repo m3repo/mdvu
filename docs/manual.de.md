@@ -594,7 +594,7 @@ Druck, Vorschau und PDF benutzen ein eigenes Stylesheet und sind immer hell. Reg
 Dunkelmodus einmal aus- und wieder einschalten. Bleibt es dabei, ist das eine Meldung wert — bitte dazuschreiben, ob es direkt nach dem allerersten Start auftrat.
 
 **Das Programm ist abgestürzt.**
-mdVü schreibt `mdvu.crash.log` neben die ausführbare Datei — nach einer normalen Installation ist das `%LOCALAPPDATA%\Programs\mdVu`. Ist dieser Ordner schreibgeschützt (etwa eine portable Kopie unterhalb von *Programme*), landet die Datei stattdessen in `%TEMP%\{mdvu.exe}` — den Ordner in die Adresszeile des Explorers tippen, um dorthin zu gelangen. Jeder Absturz hängt einen Bericht an (höchstens 20 je Sitzung); er enthält Zeitpunkt, Fehlercode, Registerwerte und Code-Adressen, keine Dokumentinhalte und keine Pfade. Verschickt wird nichts — ob du sie einsendest, entscheidest du allein; sie erhöht die Chance auf eine Korrektur erheblich.
+mdVü schreibt `mdvu.crash.log` neben die ausführbare Datei — nach einer normalen Installation ist das `%LOCALAPPDATA%\Programs\mdVu`. Ist dieser Ordner schreibgeschützt (etwa eine portable Kopie unterhalb von *Programme*), landet die Datei stattdessen in `%TEMP%\{mdvu.exe}` — den Ordner in die Adresszeile des Explorers tippen, um dorthin zu gelangen. Die Datei enthält Fehlerort und Code-Adressen, keine Dokumentinhalte. Verschickt wird nichts — ob du sie einsendest, entscheidest du allein; sie erhöht die Chance auf eine Korrektur erheblich.
 
 ### Performance-Seite
 

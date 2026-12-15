@@ -79,7 +79,8 @@ Rückmeldungen sind willkommen: was sich falsch anfühlt, was fehlt, was kaputtg
 - **Kein Netzwerkzugriff.** mdVü enthält keinen HTTP-, Socket- oder Update-Code. Die Import-Tabelle der EXE wird vor jedem Release gegen eine versionierte Baseline geprüft — statische *und* Delay-Load-Tabelle —, zusätzlich wird das Binary als Text nach Netzwerk-DLL-Namen und COM-Kennungen durchsucht, damit auch eine per `LoadLibrary` nachgeladene Bibliothek auffiele.
 - **Keine Telemetrie, keine Konten, keine Cloud.** Geöffnete Dokumente verlassen den Rechner nicht.
 - **Signierte Releases.** Jede veröffentlichte EXE ist code-signiert und zeitgestempelt. Windows SmartScreen kann bei einem frisch veröffentlichten Build dennoch warnen, bis die Signatur Reputation aufgebaut hat — das ist eine Frage der Download-Zahl, nicht der Gültigkeit der Signatur.
-- **Absturzberichte bleiben bei dir.** Bei einem schweren internen Fehler (Zugriffsverletzung, Stapelüberlauf und Ähnliches) hängt mdVü einen kurzen technischen Bericht an `mdvu.crash.log` neben der EXE an — ist dieser Ordner schreibgeschützt, stattdessen an `%TEMP%\{mdvu.exe}\mdvu.crash.log`. Der Bericht enthält Zeitpunkt, Fehlercode, Registerwerte und Code-Adressen; keine Dokumentinhalte, keine Pfade, keine persönlichen Daten. Verschickt wird nichts; ob du ihn mailst, entscheidest du.
+- **Absturzberichte bleiben bei dir.** Bei einem schweren internen Fehler schreibt mdVü einen kurzen technischen Bericht (Fehlercode und Code-Adressen, keine Dokumentinhalte) nach `mdvu.crash.log` neben der EXE oder, ist dieser Ordner schreibgeschützt, in seinen Temp-Ordner. Verschickt wird nichts; ob du ihn mailst, entscheidest du.
+- **Temporäre Dateien bleiben lokal.** Manche Funktionen brauchen Arbeitskopien, etwa das Lesen eines Dokuments im Browser. Sie liegen in `%TEMP%\{mdvu.exe}` — einem Ordner, den nur dein Windows-Konto lesen kann und den Windows jederzeit leeren darf.
 
 ## KI-Unterstützung
 

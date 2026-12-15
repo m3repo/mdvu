@@ -594,7 +594,7 @@ Print, preview and PDF use a separate stylesheet and are always light. Rules tha
 Switch dark mode off and on again. If it persists, it's worth reporting — please mention whether it happened right after the first start.
 
 **The program crashed.**
-mdVü writes `mdvu.crash.log` next to the executable — after a normal installation that is `%LOCALAPPDATA%\Programs\mdVu`. If that folder is read-only (for example a portable copy below *Program Files*), the file goes to `%TEMP%\{mdvu.exe}` instead — type the folder into the Explorer address bar to get there. Every crash appends a report (at most 20 per session); it contains the time, the error code, register values and code addresses, no document content and no paths. Nothing is sent anywhere — mailing it in is entirely your decision, and it makes fixing the bug much more likely.
+mdVü writes `mdvu.crash.log` next to the executable — after a normal installation that is `%LOCALAPPDATA%\Programs\mdVu`. If that folder is read-only (for example a portable copy below *Program Files*), the file goes to `%TEMP%\{mdvu.exe}` instead — type the folder into the Explorer address bar to get there. The file contains the error location and code addresses, no document content. Nothing is sent anywhere — mailing it in is entirely your decision, and it makes fixing the bug much more likely.
 
 ### Performance page
 
