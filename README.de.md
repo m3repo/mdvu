@@ -72,14 +72,14 @@ Mit [Chocolatey](https://community.chocolatey.org/packages/mdvu): `choco install
 
 Das Programm wird kostenlos und „wie besehen“ („AS IS“) bereitgestellt — siehe [LICENSE](LICENSE.md).
 
-Rückmeldungen sind willkommen: was sich falsch anfühlt, was fehlt, was kaputtgeht. Für alles Reproduzierbare bitte ein [Issue anlegen](https://github.com/m3repo/mdvu/issues) — dann sehen es andere mit. Für Absturzprotokolle (`mdvu.crash.log`, wird neben der EXE abgelegt) oder Dinge, die nicht öffentlich stehen sollen, geht eine Mail an `mdView@outlook.de` (die Adresse stammt noch aus der Zeit vor der Umbenennung und funktioniert weiterhin).
+Rückmeldungen sind willkommen: was sich falsch anfühlt, was fehlt, was kaputtgeht. Für alles Reproduzierbare bitte ein [Issue anlegen](https://github.com/m3repo/mdvu/issues) — dann sehen es andere mit. Für Absturzprotokolle (`mdvu.crash.log`, s. [Datenschutz und Sicherheit](#datenschutz-und-sicherheit)) oder Dinge, die nicht öffentlich stehen sollen, geht eine Mail an `mdView@outlook.de` (die Adresse stammt noch aus der Zeit vor der Umbenennung und funktioniert weiterhin).
 
 ## Datenschutz und Sicherheit
 
 - **Kein Netzwerkzugriff.** mdVü enthält keinen HTTP-, Socket- oder Update-Code. Die Import-Tabelle der EXE wird vor jedem Release gegen eine versionierte Baseline geprüft — statische *und* Delay-Load-Tabelle —, zusätzlich wird das Binary als Text nach Netzwerk-DLL-Namen und COM-Kennungen durchsucht, damit auch eine per `LoadLibrary` nachgeladene Bibliothek auffiele.
 - **Keine Telemetrie, keine Konten, keine Cloud.** Geöffnete Dokumente verlassen den Rechner nicht.
 - **Signierte Releases.** Jede veröffentlichte EXE ist code-signiert und zeitgestempelt. Windows SmartScreen kann bei einem frisch veröffentlichten Build dennoch warnen, bis die Signatur Reputation aufgebaut hat — das ist eine Frage der Download-Zahl, nicht der Gültigkeit der Signatur.
-- **Absturzberichte bleiben bei dir.** Bei einer Zugriffsverletzung schreibt mdVü eine Textdatei neben die EXE. Verschickt wird nichts; ob du sie mailst, entscheidest du.
+- **Absturzberichte bleiben bei dir.** Bei einem schweren internen Fehler (Zugriffsverletzung, Stapelüberlauf und Ähnliches) hängt mdVü einen kurzen technischen Bericht an `mdvu.crash.log` neben der EXE an — ist dieser Ordner schreibgeschützt, stattdessen an `%TEMP%\{mdvu.exe}\mdvu.crash.log`. Der Bericht enthält Zeitpunkt, Fehlercode, Registerwerte und Code-Adressen; keine Dokumentinhalte, keine Pfade, keine persönlichen Daten. Verschickt wird nichts; ob du ihn mailst, entscheidest du.
 
 ## KI-Unterstützung
 

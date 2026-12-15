@@ -73,14 +73,14 @@ Using [Chocolatey](https://community.chocolatey.org/packages/mdvu)? `choco insta
 
 The program is provided free of charge and "AS IS" — see [LICENSE](LICENSE.md).
 
-Feedback is genuinely welcome: what feels wrong, what is missing, what breaks. Please [open an issue](https://github.com/m3repo/mdvu/issues) for anything reproducible — that way other users see it too. For crash logs (`mdvu.crash.log`, written next to the EXE) or anything you'd rather not post publicly, mail to `mdView@outlook.de` (the address predates the rename and still works).
+Feedback is genuinely welcome: what feels wrong, what is missing, what breaks. Please [open an issue](https://github.com/m3repo/mdvu/issues) for anything reproducible — that way other users see it too. For crash logs (`mdvu.crash.log`, see [Privacy and security](#privacy-and-security)) or anything you'd rather not post publicly, mail to `mdView@outlook.de` (the address predates the rename and still works).
 
 ## Privacy and security
 
 - **No network access.** mdVü contains no HTTP, socket or update code. Its PE import table is checked against a versioned baseline before every release, in both the static and the delay-load table, and the binary is additionally searched for networking DLL names and COM identifiers as plain text — so a library sneaking in through a `LoadLibrary` detour would be caught too.
 - **No telemetry, no accounts, no cloud.** Documents you open never leave your machine.
 - **Signed releases.** Every published EXE is code-signed and timestamped. Windows SmartScreen may still warn on a freshly published build until the signature has built up reputation — that is a matter of download count, not of the signature being invalid.
-- **Crash reports stay with you.** On an access violation mdVü writes a text file next to the EXE. Nothing is sent anywhere; you decide whether to mail it.
+- **Crash reports stay with you.** On a serious internal error (access violation, stack overflow and the like) mdVü appends a short technical report to `mdvu.crash.log` next to the EXE — if that folder is read-only, to `%TEMP%\{mdvu.exe}\mdvu.crash.log` instead. The report holds the time, the error code, register values and code addresses; no document content, no paths, no personal data. Nothing is sent anywhere; you decide whether to mail it.
 
 ## AI assistance
 
