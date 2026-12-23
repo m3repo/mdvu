@@ -4,7 +4,9 @@
 
 All notable changes to mdVü are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions are `Major.Minor.Patch`, and the fourth number in the file version of the EXE is the build counter.
 
-## [Unreleased]
+## [1.2.0-rc.1] — 2026-12-23
+
+The release candidate for 1.2: if nothing serious turns up, this becomes the final version. New since Beta 2 are the notes. Everything said about Beta 1 below still applies — **for trying it out, please use the portable ZIP** (`mdvu-1.2.0-rc.1-portable.zip`). Please report anything odd at [Issues](https://github.com/m3repo/mdvu/issues).
 
 ### Added
 
