@@ -4,6 +4,25 @@
 
 All notable changes to mdVü are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions are `Major.Minor.Patch`, and the fourth number in the file version of the EXE is the build counter.
 
+## [Unreleased]
+
+### Added
+
+- **Notes:** `Ctrl+M` collects the current place, a selected passage or a link in a side bar on the right, `Ctrl+Shift+M` shows and hides it. Add your own text with simple formatting and keep several notes. Noted passages are highlighted in documents and PDFs, and the context menu leads back to the note. Notes are Markdown files in the settings folder; your documents are never changed. See [Notes](docs/manual.md#notes).
+- **PDF:** black-and-white scans in the JBIG2 format are shown. If a page contains an image mdVü cannot show completely, a strip above it says so.
+- **Settings window:** a click on the path of `settings.yaml` shows the file in Explorer.
+
+### Changed
+
+- **Open dialog:** lists Markdown, text and PDF files by default.
+- **Links to other file types:** a link in a document to a file mdVü does not show itself (such as `.docx` or `.exe`) opens it in its default application, and only after you confirm.
+
+### Fixed
+
+- mdVü could crash when closing.
+- Some PDFs failed to open with “Object n not found”.
+- A number typed in the settings window was lost if the window was closed without pressing `Enter`.
+
 ## [1.2.0-beta.2] — 2026-12-15
 
 The second preview of 1.2 brings PDF files into mdVü. Everything said about Beta 1 below still applies — **for trying out the beta, please use the portable ZIP** (`mdvu-1.2.0-beta.2-portable.zip`). Please report anything odd at [Issues](https://github.com/m3repo/mdvu/issues).

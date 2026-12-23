@@ -66,7 +66,7 @@ Es sind keine Admin-Rechte nötig, und es werden weder Dienste noch geplante Auf
 
 mdVü läuft auch, ohne Spuren im Benutzerprofil oder in der Registry zu hinterlassen — vom USB-Stick, aus einem synchronisierten Ordner oder aus einem Werkzeugordner, den man von Rechner zu Rechner mitnimmt. Der portable Download (`mdvu-<version>-portable.zip`) enthält `mdvu.exe` und eine leere `settings.yaml`; beide in denselben Ordner entpacken.
 
-**So funktioniert es:** liegt neben `mdvu.exe` eine Datei `settings.yaml`, läuft mdVü im portablen Modus und hält alles in diesem Ordner — `settings.yaml` (Einstellungen), `state.yaml` (zuletzt benutzte Dateien, Fenstergröße, Lizenz-Bestätigung), `user.css`, `favorites.yaml` und `tags.yaml`. Jede vorhandene EXE wird auf dieselbe Weise portabel: einfach eine leere `settings.yaml` danebenlegen. Wird die Datei gelöscht (oder die EXE woandershin verschoben), nimmt mdVü wieder den normalen Einstellungsordner; beide vermischen sich nie. Einstellungen wandern nicht zwischen den Modi — `user.css`, `favorites.yaml` und `tags.yaml` bei Bedarf von Hand kopieren.
+**So funktioniert es:** liegt neben `mdvu.exe` eine Datei `settings.yaml`, läuft mdVü im portablen Modus und hält alles in diesem Ordner — `settings.yaml` (Einstellungen), `state.yaml` (zuletzt benutzte Dateien, Fenstergröße, Lizenz-Bestätigung), `user.css`, `favorites.yaml`, `tags.yaml` und den Ordner `notes`. Jede vorhandene EXE wird auf dieselbe Weise portabel: einfach eine leere `settings.yaml` danebenlegen. Wird die Datei gelöscht (oder die EXE woandershin verschoben), nimmt mdVü wieder den normalen Einstellungsordner; beide vermischen sich nie. Einstellungen wandern nicht zwischen den Modi — `user.css`, `favorites.yaml`, `tags.yaml` und den Ordner `notes` bei Bedarf von Hand kopieren.
 
 **Der Ordner muss beschreibbar sein.** Ist er es nicht (etwa unter *Programme* oder auf einem schreibgeschützten Stick), meldet mdVü das beim Start und läuft trotzdem, kann aber nichts speichern — auch nicht die Lizenz-Bestätigung, sodass sie bei jedem Start erneut abgefragt wird.
 
@@ -88,6 +88,7 @@ Darunter ist das Fenster geteilt:
 - **links unten:** die **Gliederung** des geöffneten Dokuments — alle Überschriften als Baum
 - **rechts oben:** die **Pfadleiste** mit dem Ort der aktuellen Datei
 - **rechts in der Mitte:** das **Dokument**
+- **ganz rechts:** Ihre [Notizen](#notizen), wenn eingeblendet
 - **unten:** die Statuszeile mit Angaben zum Dokument und Hinweisen, dazu, wo die Datei liegt (Obsidian-Vault, Git-Repository)
 
 Im Kopf jedes Bereichs stehen rechts kleine Symbole: die **Lupe** sucht in diesem Bereich, die **Uhr** in der Ordneransicht filtert nach zuletzt geänderten Dateien, das **Fernglas** über dem Dokument öffnet das [Suchen in Dateien](#suchen-in-dateien). Ein Symbol ist farbig, solange sein Streifen offen oder sein Filter gesetzt ist.
@@ -99,7 +100,7 @@ Im Kopf jedes Bereichs stehen rechts kleine Symbole: die **Lupe** sucht in diese
 Es gibt mehrere Wege, eine Datei zu öffnen:
 
 - **Drag & Drop:** eine `.md`- oder `.pdf`-Datei oder einen ganzen **Ordner** auf das Fenster ziehen. Ein Ordner wird in der Ordneransicht geöffnet und zeigt seine Ordnerseite. Wird mehreres zugleich fallengelassen, hat eine Datei Vorrang vor einem Ordner.
-- **Schnell öffnen** mit `Strg+O`: wie bei der Suche erscheint unter der Pfadleiste eine Leiste. Tippen Sie einen Teil eines Dateinamens, eines Alias (`aliases` im Frontmatter, wie in Obsidian) oder eines Ordnernamens — die Treffer erscheinen darunter in einer Liste, die besten zuerst; Ordner tragen ein 📁, rechts steht jeweils der Ordner des Treffers. Wählen Sie einen Ordner, **betreten** Sie ihn direkt in der Liste: eine Kopfzeile zeigt, wo Sie sind, darunter stehen seine Unterordner und Dateien; Tippen sucht jetzt nur in diesem Ordner (auch tiefer), `Backspace` im leeren Feld geht eine Ebene hoch. Mit der Einstellung `quickOpen/folder = open` öffnet ein Ordner stattdessen als Ordnerseite, gleich bereit für die Tastatur (Pfeiltasten von Link zu Link). Ordner zählen, wenn darin (auch tiefer) Markdown-Dateien liegen. `↓` wechselt in die Liste, `↑`/`↓` wählen, `Enter` öffnet (im Eingabefeld: den ersten Treffer); `Esc` in der Liste springt zurück ins Eingabefeld, ein zweites `Esc` schließt. Mehrere Wörter müssen alle passen, in beliebiger Reihenfolge; passt nichts zum Namen, prüft mdVü auch die Ordnernamen und zuletzt die Buchstaben der Reihe nach (`mdrd` findet `mdvu-readme`). Gesucht wird zuerst im **Ordner des aktuellen Dokuments** samt Unterordnern — oder, solange die Ordneransicht **gefiltert** ist (ihre Suche, die Uhr, `Strg+Q`), nur in dem, was die gefilterte Ordneransicht zeigt. Jedes weitere `Strg+O` (oder der Knopf rechts in der Leiste) erweitert den Bereich Stufe für Stufe: Ordner des Dokuments, sein ganzer **Vault** bzw. sein **Repository** (sonst der Ordner der Ordneransicht), **alle Favoriten** — und von der letzten Stufe wieder zur ersten. Die Bereiche sind dieselben wie bei der [Suche in Dateien](#suchen-in-dateien). Bei leerem Feld zeigt die Liste die zuletzt geöffneten Dateien.
+- **Schnell öffnen** mit `Strg+O`: wie bei der Suche erscheint unter der Pfadleiste eine Leiste. Tippen Sie einen Teil eines Dateinamens, eines Alias (`aliases` im Frontmatter, wie in Obsidian) oder eines Ordnernamens — die Treffer erscheinen darunter in einer Liste, die besten zuerst; Ordner tragen ein 📁, rechts steht jeweils der Ordner des Treffers. Wählen Sie einen Ordner, **betreten** Sie ihn direkt in der Liste: eine Kopfzeile zeigt, wo Sie sind, darunter stehen seine Unterordner und Dateien; Tippen sucht jetzt nur in diesem Ordner (auch tiefer), `Backspace` im leeren Feld geht eine Ebene hoch. Mit der Einstellung `open/quickOpenFolder` = `open` öffnet ein Ordner stattdessen als Ordnerseite, gleich bereit für die Tastatur (Pfeiltasten von Link zu Link). Ordner zählen, wenn darin (auch tiefer) Markdown-Dateien liegen. `↓` wechselt in die Liste, `↑`/`↓` wählen, `Enter` öffnet (im Eingabefeld: den ersten Treffer); `Esc` in der Liste springt zurück ins Eingabefeld, ein zweites `Esc` schließt. Mehrere Wörter müssen alle passen, in beliebiger Reihenfolge; passt nichts zum Namen, prüft mdVü auch die Ordnernamen und zuletzt die Buchstaben der Reihe nach (`mdrd` findet `mdvu-readme`). Gesucht wird zuerst im **Ordner des aktuellen Dokuments** samt Unterordnern — oder, solange die Ordneransicht **gefiltert** ist (ihre Suche, die Uhr, `Strg+Q`), nur in dem, was die gefilterte Ordneransicht zeigt. Jedes weitere `Strg+O` (oder der Knopf rechts in der Leiste) erweitert den Bereich Stufe für Stufe: Ordner des Dokuments, sein ganzer **Vault** bzw. sein **Repository** (sonst der Ordner der Ordneransicht), **alle Favoriten** — und von der letzten Stufe wieder zur ersten. Die Bereiche sind dieselben wie bei der [Suche in Dateien](#suchen-in-dateien). Bei leerem Feld zeigt die Liste die zuletzt geöffneten Dateien.
 - **Öffnen-Dialog** mit `Strg+Umschalt+O`.
 - **Startseite** (*Datei → Startseite*): die zuletzt geöffneten Dateien und Ihre Favoriten, je einen Klick entfernt. Sobald Sie einmal eine Datei geöffnet haben, startet mdVü mit dieser Seite; die Willkommensseite des Erststarts steht im Menü *Hilfe*.
 - **Ordneransicht:** Ein Klick auf eine Datei im Ordnerbaum links oder das Durchblättern mit den Pfeiltasten zeigt sie sofort an — aber nur zum **Hineinschauen** (Peek): Sie landet weder im Verlauf (*Zurück*) noch in den zuletzt benutzten Dateien, und die Pfadleiste zeigt ihren Namen *kursiv*. `Enter` oder ein Doppelklick öffnet die Datei richtig und setzt den Fokus ins Dokument; ein Klick ins Dokument oder `F6` macht dasselbe mit einer angesehenen Datei. `Strg+Umschalt+E` führt zurück in die Ordneransicht. Ein **Ordner** erscheint als eigene Seite: seine Unterordner und Markdown-Dateien mit Größe, Datum und den ersten Zeilen jeder Datei. `Enter` (oder ein Klick in die Seite) wechselt hinein, bereit für die Tastatur — die Pfeiltasten gehen von Link zu Link, `Enter` öffnet eine Datei oder einen Unterordner. Öffnen Sie eine Datei oder einen Ordner, die zu einem Obsidian-Vault oder Git-Repository gehören — per Kommandozeile, Dateidialog, Drag & Drop, Link, Pfadleiste oder aus den zuletzt benutzten Dateien —, zeigt die Ordneransicht den **ganzen Vault bzw. das ganze Repository** und markiert darin die Datei oder den Ordner; bei Verschachtelung den inneren Vault bzw. das innere Repository. Solange Sie sich darin bewegen, bleibt die Ordneransicht stehen. Dateien und Ordner, deren Name mit einem Punkt beginnt (`.git`, `.obsidian` …), werden nicht angezeigt (Einstellung `folderTree/hideDot`), ebenso der Windows-Ordner und versteckte Systemordner wie `$Recycle.Bin` (`folderTree/hideSystem`).
@@ -126,6 +127,7 @@ mdVü zeigt PDF-Dateien in einer eigenen Ansicht direkt im Fenster — ohne Wech
 - **Änderungen auf der Platte:** Ändert ein anderes Programm das PDF, lädt mdVü es neu und bleibt auf derselben Seite.
 - **Ordneransicht:** PDF-Dateien stehen neben den Markdown-Dateien; die Einstellung `folderTree/showPdf` (*Einstellungen → Ordnerbaum → PDF-Dateien anzeigen*) blendet sie aus.
 - **Suchen:** `Strg+F` durchsucht den Text des PDFs, `F3` springt zum nächsten Treffer. Bedingungen aus der Suchsyntax gehen auch hier, z.B. `rechnung pages:1-3`.
+- **Bilder:** Auch Schwarz-Weiß-Scans im Format JBIG2 werden angezeigt. Enthält eine Seite ein Bild, das mdVü nicht vollständig zeigen kann, sagt das ein gelber Streifen oben.
 - **Markieren und kopieren:** Text mit der Maus markieren und mit `Strg+C` kopieren, wie in anderen PDF-Programmen.
 - **Suchen in Dateien** durchsucht auch den Text von PDFs, siehe *Suchen in Dateien*.
 
@@ -194,7 +196,7 @@ Hinweis zur Druckvorschau: Sie durchsucht, was tatsächlich paginiert wurde. Dok
 
 ## Suchen in Dateien
 
-`Strg+Umschalt+F` öffnet einen Streifen, der **alle Markdown- und PDF-Dateien** eines Bereichs auf einmal durchsucht. Es gibt zwei Bereiche; der Knopf neben dem Suchfeld zeigt den aktuellen:
+`Strg+Umschalt+F` öffnet einen Streifen, der **alle Markdown- und PDF-Dateien** eines Bereichs auf einmal durchsucht. Es gibt bis zu vier Bereiche; der Knopf neben dem Suchfeld zeigt den aktuellen:
 
 | Bereich | Was er umfasst |
 |---|---|
@@ -301,6 +303,25 @@ Dateien und Ordner lassen sich mit **eigenen Tags** versehen — ohne dass sich 
 In der Suche in Dateien durchsucht `scope:#tag` alle Orte mit diesem Tag auf einmal — praktisch für Ordner, die über mehrere Vaults verstreut sind, etwa alle `Protokoll`-Ordner mit `#tagesprotokoll`. *Datei → Tags anzeigen* listet alle Tags mit ihren Orten. Wird ein Ort umbenannt oder verschoben, während mdVü läuft, ziehen seine Tags mit; Orte, die sich nicht mehr finden, stehen dort gesondert — mit Links, um die Tags dem neuen Ort zuzuordnen oder sie zu entfernen.
 
 Tags, die im **Frontmatter** eines Dokuments stehen (`tags:` oder `tag:`, als Liste oder mit Kommas getrennt), zählen ebenso — eigene Tags und Dokument-Tags sind ein gemeinsamer Satz. Oben im Dokument zeigt eine Zeile alle seine Tags: Dokument-Tags gefüllt, eigene nur umrandet; ein Klick listet alle Dateien mit diesem Tag im selben Vault, Repository oder Ordner. Bei vielen Tags zeigt `+n` am Ende den Rest. Die Statuszeile zeigt die Anzahl (`#3`); ein Klick öffnet die Liste samt Herkunft jedes Tags. Im Suchfeld der *Suche in Dateien* listet `#name` alle Dateien mit diesem Tag und beschränkt jede Suche auf sie; `tag.own:name` zählt nur eigene Tags, `tag.fm:name` nur das Frontmatter (siehe [Suchsyntax](#suchsyntax)). Die eigenen Tags speichert mdVü in `tags.yaml` bei den übrigen Einstellungen.
+
+## Notizen
+
+In den **Notizen** sammeln Sie Stellen, zu denen Sie zurückkehren möchten, und schreiben eigenen Text dazu. `Strg+M` nimmt auf, was Sie gerade vor sich haben; die Notizen erscheinen rechts im Fenster. Der Fokus bleibt, wo er ist, Sie können also weiterlesen und weitersammeln. Was aufgenommen wird, hängt davon ab, wo Sie sind:
+
+- **markierter Text** in einem Dokument oder PDF: ein Link auf die Stelle, darunter der Text selbst
+- die gewählte **Datei** oder der gewählte **Ordner** in der Ordneransicht bzw. die gewählte **Überschrift** in der Gliederung
+- der aktive **Link**, wenn Sie mit der Tastatur durch die Links gehen
+- sonst die geöffnete **Datei**, im PDF mit der aktuellen Seite
+
+Dasselbe bieten das Kontextmenü und das Menü *Ansicht* mit *Zu den Notizen hinzufügen*. *In den Notizen kommentieren...* setzt zusätzlich den Cursor unter den neuen Eintrag, bereit für Ihren Kommentar. Dateien, die Sie aus dem Explorer auf die Notizen ziehen, werden zu Links.
+
+`Strg+Umschalt+M` zeigt die Notizen und setzt den Fokus hinein; dort noch einmal gedrückt, blendet es sie aus. Mit der Maus geht das über *Ansicht → Notizen*. Ein Klick auf einen Link öffnet die Stelle, mit der Tastatur geht das über die Pfeiltasten und `Enter`.
+
+**Schreiben:** Doppelklick neben einen Link, `F2` oder ein Klick auf den Stift im Kopf; `Esc` beendet das Bearbeiten. Es gibt fett (`Strg+B`), kursiv (`Strg+I`), Code (zwischen Backticks) und zwei Überschriften-Ebenen (`Alt+1`, `Alt+2`, mit `Alt+0` zurück zu normalem Text). Beim Bearbeiten öffnet `Strg`+Klick einen Link. Gespeichert wird automatisch.
+
+**Gemerkte Textstellen sind hinterlegt,** im Dokument wie im PDF. Steht die Maus darüber, zeigt die Statuszeile die Notiz und Ihren Kommentar; *In Notiz … zeigen* im Kontextmenü führt dorthin. Hat sich der Text seither geändert, bekommt die Stelle eine andere Farbe.
+
+Das Symbol im Kopf verwaltet **mehrere Notizen** (neu, umbenennen, löschen, Ordner öffnen). Sie liegen als Markdown-Dateien im Ordner `notes` bei den übrigen Einstellungen; Ihre Dokumente werden nie geändert. Ändert ein anderes Programm eine Notiz, während Sie sie bearbeiten, fragt mdVü, welche Fassung bleiben soll. Links in Notizen führen nur zu Stellen in mdVü; Web-Adressen bleiben einfacher Text.
 
 ## Pfadleiste, vor und zurück
 
@@ -470,7 +491,7 @@ Hinter der Seite liegt alles im Einstellungsordner:
 %APPDATA%\m3worksde\mdVu
 ```
 
-Im [portablen Modus](#portabel-nutzen) ist es stattdessen der Programmordner. Darin liegen `settings.yaml` (die Einstellungen), `state.yaml` (was mdVü sich selbst merkt: zuletzt benutzte Dateien, Fenstergröße, die Lizenz-Bestätigung), `user.css` (das eigene Stylesheet), `favorites.yaml` (die Favoriten) und `tags.yaml` (die eigenen Tags).
+Im [portablen Modus](#portabel-nutzen) ist es stattdessen der Programmordner. Darin liegen `settings.yaml` (die Einstellungen), `state.yaml` (was mdVü sich selbst merkt: zuletzt benutzte Dateien, Fenstergröße, die Lizenz-Bestätigung), `user.css` (das eigene Stylesheet), `favorites.yaml` (die Favoriten), `tags.yaml` (die eigenen Tags) und der Ordner `notes` (die [Notizen](#notizen)). Ein Klick auf den Pfad der `settings.yaml` im Einstellungsfenster zeigt die Datei im Explorer.
 
 Werte werden sofort geschrieben — mdVü verliert bei einem Absturz keine Einstellung. Die `settings.yaml` darf von Hand bearbeitet werden, auch während mdVü läuft: bevor es eine eigene Änderung speichert, liest es die Datei neu, Ihre Änderung bleibt also erhalten. Eigene Kommentare bleiben allerdings nicht stehen — mdVü schreibt die Datei neu, mit einer kurzen Beschreibung über jedem Wert. Gespeichert werden nur Werte, die vom Standard abweichen; eine gelöschte Zeile heißt: der Standard gilt wieder. Enthält die Datei einen Fehler, startet mdVü mit Standardwerten und überschreibt sie nicht.
 
@@ -566,13 +587,15 @@ mdVü hat einige bewusst gesetzte harte Grenzen. Sie sorgen dafür, dass eine un
 | *Kopieren ▾* an einer Tabelle | Erscheint oben rechts, solange die Maus über einer Tabelle steht; kopiert die ganze Tabelle als Markdown, als Text (Tab-getrennt, für Excel) oder als HTML (formatiert für Word, Outlook & Co.) |
 | `Strg+Mausrad` | Dokument: Zoom (50–200 %). Ein Klick auf den Zoomwert im Footer bietet alle Stufen an; der Zoom bleibt für den nächsten Start erhalten |
 | `F5` | Dokument neu laden (beendet die Änderungsanzeige) / auf der Trefferliste neu suchen |
-| `F6` | Zwischen Bereichen wechseln (Baum / Dokument / Editor) |
+| `F6` | Zwischen Bereichen wechseln (Baum / Dokument / Editor / Notizen) |
 | `Strg+Umschalt+E` | Zur Ordneransicht |
 | `Alt+←` / `Alt+→` | Zurück / Vorwärts (auch `AltGr+←` / `AltGr+→`, einhändig neben den Pfeiltasten) |
 | Maus-Seitentasten | Zurück / Vorwärts |
 | `F10` / `Alt` | Menüleiste per Tastatur: `←`/`→` wählen das Menü, `Enter` öffnet es, `↑`/`↓` + `Enter` führen einen Eintrag aus, ein Buchstabe springt dorthin, `Esc` geht zurück. `Alt`+Anfangsbuchstabe öffnet ein Menü direkt |
 | `Strg+D` | Aktuellen Ordner als Favorit aufnehmen/entfernen |
 | `Strg+Umschalt+D` | Favoriten anzeigen |
+| `Strg+M` | Aktuelle Stelle, Markierung oder Link in die Notizen aufnehmen |
+| `Strg+Umschalt+M` | Notizen zeigen, mit dem Fokus darin; steht er schon dort: ausblenden |
 | `Strg+,` | Einstellungen |
 | `Strg+1` | Markdown-Ansicht |
 | `Strg+2` | Quelltext-Ansicht |
@@ -638,7 +661,7 @@ mdVü schreibt `mdvu.crash.log` neben die ausführbare Datei — nach einer norm
 
 Wer auch den Rest entfernen möchte:
 
-- den Einstellungsordner `%APPDATA%\m3worksde\mdVu` (Einstellungen, Favoriten, Tags und die eigene `user.css`)
+- den Einstellungsordner `%APPDATA%\m3worksde\mdVu` (Einstellungen, Favoriten, Tags, Notizen und die eigene `user.css`)
 - den Registry-Schlüssel `HKCU\Software\m3worksde\mdVu` (die Lizenz-Bestätigung)
 
 Mehr fasst mdVü nie an. Im [portablen Modus](#portabel-nutzen) genügt es, den Programmordner zu löschen — außer beim Entfernen der Registrierung einer früher installierten Kopie wurde nichts anderswo geschrieben.

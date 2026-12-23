@@ -4,6 +4,25 @@
 
 Hier stehen alle nennenswerten Änderungen an mdVü. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/); Versionen sind `Major.Minor.Patch`, die vierte Stelle in der Dateiversion der EXE ist der Build-Zähler.
 
+## [Unveröffentlicht]
+
+### Neu
+
+- **Notizen:** `Strg+M` sammelt die aktuelle Stelle, eine markierte Passage oder einen Link in einer Seitenleiste rechts, `Strg+Umschalt+M` blendet sie ein und aus. Dazu kommt eigener Text mit einfacher Formatierung, auch in mehreren Notizen. Gemerkte Passagen sind in Dokumenten und PDFs hinterlegt, das Kontextmenü führt zurück zur Notiz. Die Notizen liegen als Markdown-Dateien im Einstellungsordner; Ihre Dokumente werden nie geändert. Siehe [Notizen](docs/manual.de.md#notizen).
+- **PDF:** Schwarz-Weiß-Scans im Format JBIG2 werden angezeigt. Enthält eine Seite ein Bild, das mdVü nicht vollständig zeigen kann, sagt das ein Streifen darüber.
+- **Einstellungsfenster:** Ein Klick auf den Pfad der `settings.yaml` zeigt die Datei im Explorer.
+
+### Geändert
+
+- **Öffnen-Dialog:** zeigt als Vorgabe Markdown-, Text- und PDF-Dateien.
+- **Links auf andere Dateitypen:** Ein Link im Dokument auf eine Datei, die mdVü nicht selbst zeigt (etwa `.docx` oder `.exe`), öffnet sie in ihrer Standardanwendung, und zwar erst nach Rückfrage.
+
+### Behoben
+
+- mdVü konnte beim Schließen abstürzen.
+- Manche PDFs öffneten nicht und meldeten „Object n not found“.
+- Eine im Einstellungsfenster getippte Zahl ging verloren, wenn das Fenster ohne `Enter` geschlossen wurde.
+
 ## [1.2.0-beta.2] — 2026-12-15
 
 Die zweite Vorschau auf 1.2 holt PDF-Dateien in mdVü. Alles, was unten zu Beta 1 steht, gilt weiter — **zum Ausprobieren der Beta bitte das portable ZIP nehmen** (`mdvu-1.2.0-beta.2-portable.zip`). Auffälligkeiten bitte unter [Issues](https://github.com/m3repo/mdvu/issues) melden.

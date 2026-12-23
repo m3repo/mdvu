@@ -66,7 +66,7 @@ No admin rights are required, and no services or scheduled tasks are created. Ap
 
 mdVü can also run without leaving anything in your user profile or the registry — from a USB stick, a synced folder or a tools folder you carry from computer to computer. The portable download (`mdvu-<version>-portable.zip`) contains `mdvu.exe` and an empty `settings.yaml`; unpack both into the same folder.
 
-**How it works:** if a file named `settings.yaml` lies next to `mdvu.exe`, mdVü runs in portable mode and keeps everything in that folder — `settings.yaml` (settings), `state.yaml` (recent files, window size, license acceptance), `user.css`, `favorites.yaml` and `tags.yaml`. Any existing `.exe` becomes portable the same way: just create an empty `settings.yaml` next to it. Delete the file (or move the EXE away from it) and mdVü uses the normal settings folder again; the two never mix. Settings are not carried over between the modes — copy `user.css`, `favorites.yaml` and `tags.yaml` by hand if you want them in both.
+**How it works:** if a file named `settings.yaml` lies next to `mdvu.exe`, mdVü runs in portable mode and keeps everything in that folder — `settings.yaml` (settings), `state.yaml` (recent files, window size, license acceptance), `user.css`, `favorites.yaml`, `tags.yaml` and the `notes` folder. Any existing `.exe` becomes portable the same way: just create an empty `settings.yaml` next to it. Delete the file (or move the EXE away from it) and mdVü uses the normal settings folder again; the two never mix. Settings are not carried over between the modes — copy `user.css`, `favorites.yaml`, `tags.yaml` and the `notes` folder by hand if you want them in both.
 
 **The folder must be writable.** If it is not (for example below *Program Files*, or a write-protected stick), mdVü says so at startup and runs anyway, but cannot save anything — not even the license acceptance, so you would be asked again on every start.
 
@@ -88,6 +88,7 @@ Below that, the window is split:
 - **left, bottom:** the **outline** of the open document — all headings as a tree
 - **right, top:** the **path bar** with the location of the current file
 - **right, centre:** the **document**
+- **far right:** your [notes](#notes), when shown
 - **bottom:** the status bar with document information and notices, and where the file lives (Obsidian vault, Git repository)
 
 The header of each pane carries small icons on the right: a **magnifier** searches in that pane, the **clock** in the folder view filters it by recently changed files, and the **binoculars** above the document open the [search in files](#search-in-files). An icon is coloured while its strip is open or its filter is set.
@@ -99,7 +100,7 @@ The header of each pane carries small icons on the right: a **magnifier** search
 There are several ways to open a file:
 
 - **Drag & drop:** drop an `.md` or `.pdf` file or a whole **folder** onto the window. A folder opens in the folder view and shows its folder page. If you drop several things at once, a file takes precedence over a folder.
-- **Quick open** with `Ctrl+O`: a strip appears below the path bar, as with the search. Type part of a file name, of an alias (`aliases` in the frontmatter, as in Obsidian) or of a folder name — the matches appear in a list below, best first; folders are marked with 📁, the folder of each match is shown on the right. Choosing a folder **steps into it** right in the list: a header line shows where you are, below come its subfolders and files; typing now searches only inside this folder (also further down), `Backspace` in the empty field goes one level up. With the setting `quickOpen/folder = open`, a folder opens as folder page instead, ready for the keyboard (arrow keys from link to link). Folders count if they contain Markdown files (also further down). `↓` moves into the list, `↑`/`↓` choose, `Enter` opens (from the input field: the first match); `Esc` in the list returns to the input field, a second `Esc` closes. Several words must all match, in any order; if nothing matches the name, mdVü also tries the folder names and, as a last resort, the letters in order (`mdrd` finds `mdvu-readme`). It starts with the **folder of the current document** and its subfolders — or, while the folder view is **filtered** (its search, the clock, `Ctrl+Q`), with just what the filtered folder view shows. Press `Ctrl+O` once more (or click the button on the right of the strip) to widen the area step by step: the folder of the document, its whole **vault** or **repository** (otherwise the folder of the folder view), **all favorites** — and from the last one back to the first. The areas are the same as in [search in files](#search-in-files). With the field empty, the list shows the files you opened last.
+- **Quick open** with `Ctrl+O`: a strip appears below the path bar, as with the search. Type part of a file name, of an alias (`aliases` in the frontmatter, as in Obsidian) or of a folder name — the matches appear in a list below, best first; folders are marked with 📁, the folder of each match is shown on the right. Choosing a folder **steps into it** right in the list: a header line shows where you are, below come its subfolders and files; typing now searches only inside this folder (also further down), `Backspace` in the empty field goes one level up. With the setting `open/quickOpenFolder` = `open`, a folder opens as folder page instead, ready for the keyboard (arrow keys from link to link). Folders count if they contain Markdown files (also further down). `↓` moves into the list, `↑`/`↓` choose, `Enter` opens (from the input field: the first match); `Esc` in the list returns to the input field, a second `Esc` closes. Several words must all match, in any order; if nothing matches the name, mdVü also tries the folder names and, as a last resort, the letters in order (`mdrd` finds `mdvu-readme`). It starts with the **folder of the current document** and its subfolders — or, while the folder view is **filtered** (its search, the clock, `Ctrl+Q`), with just what the filtered folder view shows. Press `Ctrl+O` once more (or click the button on the right of the strip) to widen the area step by step: the folder of the document, its whole **vault** or **repository** (otherwise the folder of the folder view), **all favorites** — and from the last one back to the first. The areas are the same as in [search in files](#search-in-files). With the field empty, the list shows the files you opened last.
 - **Open dialog** with `Ctrl+Shift+O`.
 - **Start page** (*File → Start page*): the files you opened last and your favorites, one click away. As soon as you have opened a file once, mdVü starts with this page; the welcome page of the first start is in the *Help* menu.
 - **Folder view:** clicking a file in the folder tree on the left, or moving through the tree with the arrow keys, shows it right away — just a **peek**: it does not end up in the history (*Back*) or among the recent files, and the path bar shows its name in *italics*. `Enter` or a double-click opens the file for real and moves the focus into the document; clicking into the document or `F6` does the same for a peeked file. `Ctrl+Shift+E` takes you back to the folder view. A **folder** shows up as a page of its own: its subfolders and Markdown files with size, date and the first lines of each file. `Enter` (or clicking into the page) moves into it ready for the keyboard — the arrow keys go from link to link, `Enter` opens a file or subfolder. Opening a file or folder that belongs to an Obsidian vault or a Git repository — from the command line, the file dialog, drag & drop, a link, the path bar or the recent files — shows the **whole vault or repository** in the folder view, with the file or folder selected; if they are nested, the innermost one. As long as you stay inside it, the folder view stays put. Files and folders whose name starts with a dot (`.git`, `.obsidian` …) are not shown (setting `folderTree/hideDot`), nor are the Windows folder and hidden system folders such as `$Recycle.Bin` (`folderTree/hideSystem`).
@@ -126,6 +127,7 @@ mdVü shows PDF files in a view of its own, right in the window — no need to s
 - **Changes on disk:** if the PDF is changed by another program, mdVü reloads it and stays on the same page.
 - **Folder view:** PDF files are listed next to the Markdown files; the setting `folderTree/showPdf` (*Settings → Folder tree → Show PDF files*) hides them.
 - **Searching:** `Ctrl+F` searches the text of the PDF, `F3` goes to the next hit. Conditions from the search syntax work here too, e.g. `invoice pages:1-3`.
+- **Images:** black-and-white scans in the JBIG2 format are shown too. If a page contains an image mdVü cannot show completely, a yellow strip at the top says so.
 - **Selecting and copying:** select text with the mouse and copy it with `Ctrl+C`, as in other PDF programs.
 - **Search in files** also searches the text of PDFs, see *Search in files*.
 
@@ -194,7 +196,7 @@ Note on the print preview: it searches what has actually been paginated. Documen
 
 ## Search in files
 
-`Ctrl+Shift+F` opens a strip that searches **all Markdown and PDF files** of an area at once. There are two areas; the button next to the search field shows the current one:
+`Ctrl+Shift+F` opens a strip that searches **all Markdown and PDF files** of an area at once. There are up to four areas; the button next to the search field shows the current one:
 
 | Area | What it covers |
 |---|---|
@@ -301,6 +303,25 @@ You can give files and folders your **own tags** — without changing a single f
 In search in files, `scope:#tag` searches all places with that tag at once — handy for folders spread over several vaults, say every `Protokoll` folder tagged `#dailylog`. *File → Show tags* lists all tags with their places. If a place was renamed or moved while mdVü was running, its tags move along; places that can no longer be found are listed there separately, where you can assign the tags to the new location or remove them.
 
 Tags written in a document's **frontmatter** (`tags:` or `tag:`, as a list or separated by commas) count as well — your own tags and document tags are one set of tags. At the top of the document a line shows all its tags: document tags filled, your own ones only outlined; a click lists all files with that tag in the same vault, repository or folder. With many tags, `+n` at the end shows the rest. The status bar shows the number (`#3`); a click opens the list with where each tag comes from. In the search field of *Search in files*, `#name` lists all files with that tag and narrows any search to them; `tag.own:name` counts only your own tags, `tag.fm:name` only the frontmatter (see [Search syntax](#search-syntax)). mdVü keeps your own tags in `tags.yaml` next to its other settings.
+
+## Notes
+
+**Notes** are a place to collect spots you want to come back to, with your own text next to them. `Ctrl+M` adds what you are looking at to the notes on the right side of the window; the focus stays where it is, so you can go on reading and collecting. What is added depends on where you are:
+
+- **selected text** in a document or PDF: a link to the spot, followed by the text itself
+- the selected **file or folder** in the folder view, or the selected **heading** in the outline
+- the active **link**, when you walk through the links with the keyboard
+- otherwise the open **file**, in a PDF with the current page
+
+The context menu and the *View* menu offer the same as *Add to notes*. *Comment in notes...* also puts the cursor below the new entry, ready for your comment. Files dragged from Explorer onto the notes become links.
+
+`Ctrl+Shift+M` shows the notes and moves the focus into them; pressed again there, it hides them. *View → Notes* does the same with the mouse. A click on a link opens the place, with the keyboard the arrow keys and `Enter` do the same.
+
+**Writing:** double-click next to a link, press `F2` or click the pencil in the header; `Esc` ends editing. There is bold (`Ctrl+B`), italic (`Ctrl+I`), code (between backticks) and two levels of headings (`Alt+1`, `Alt+2`, back to normal text with `Alt+0`). While editing, `Ctrl`+click opens a link. Saving is automatic.
+
+**Noted passages are highlighted** in the document and in the PDF. With the mouse over one, the status bar shows the note and your comment; *Show in note* in the context menu goes there. If the text has changed since, the highlight gets a different colour.
+
+The icon in the header manages **several notes** (new, rename, delete, open the folder). They are Markdown files in the `notes` folder next to the other settings; your documents are never changed. If another program changes a note while you are editing it, mdVü asks which version to keep. Links in notes only lead to places in mdVü; web addresses stay plain text.
 
 ## Path bar, back and forward
 
@@ -470,7 +491,7 @@ Behind the page, everything is kept in the settings folder:
 %APPDATA%\m3worksde\mdVu
 ```
 
-In [portable mode](#portable-use) it is the program folder instead. It contains `settings.yaml` (your settings), `state.yaml` (what mdVü remembers by itself: recent files, window size, the license acceptance), `user.css` (your stylesheet), `favorites.yaml` (your favorites) and `tags.yaml` (your own tags).
+In [portable mode](#portable-use) it is the program folder instead. It contains `settings.yaml` (your settings), `state.yaml` (what mdVü remembers by itself: recent files, window size, the license acceptance), `user.css` (your stylesheet), `favorites.yaml` (your favorites), `tags.yaml` (your own tags) and the folder `notes` (your [notes](#notes)). A click on the path of `settings.yaml` in the settings window shows the file in Explorer.
 
 Values are written through immediately — mdVü never loses a setting on a crash. You may edit `settings.yaml` by hand, even while mdVü runs: before it saves a change of its own, it reads the file again, so your edit is kept. Comments of your own are not kept, though — mdVü writes the file anew, with a short description above every value. Only values that differ from the default are stored; a deleted line means the default applies again. If the file contains an error, mdVü starts with default values and does not overwrite it.
 
@@ -566,13 +587,15 @@ mdVü has a few deliberate hard limits. They exist so that an unusual file canno
 | *Copy ▾* on a table | Appears at the top right while the mouse is over a table; copies the whole table as Markdown, as text (tab-separated, for Excel) or as HTML (formatted for Word, Outlook & Co.) |
 | `Ctrl+mouse wheel` | Document: zoom (50–200 %). A click on the zoom value in the footer offers all steps; the zoom is kept for the next start |
 | `F5` | Reload document (ends the display of changes) / search again on the result list |
-| `F6` | Switch between panes (tree / document / editor) |
+| `F6` | Switch between panes (tree / document / editor / notes) |
 | `Ctrl+Shift+E` | Go to the folder view |
 | `Alt+←` / `Alt+→` | Back / forward (also `AltGr+←` / `AltGr+→`, one-handed next to the arrow keys) |
 | Mouse side buttons | Back / forward |
 | `F10` / `Alt` | Menu bar by keyboard: `←`/`→` choose a menu, `Enter` opens it, `↑`/`↓` + `Enter` run an entry, a letter jumps to it, `Esc` steps back. `Alt`+initial letter opens a menu directly |
 | `Ctrl+D` | Add/remove the current folder as favorite |
 | `Ctrl+Shift+D` | Show favorites |
+| `Ctrl+M` | Add the current place, selection or link to the notes |
+| `Ctrl+Shift+M` | Show the notes with the focus in them; with the focus there: hide them |
 | `Ctrl+,` | Settings |
 | `Ctrl+1` | Markdown view |
 | `Ctrl+2` | Source view |
@@ -638,7 +661,7 @@ mdVü writes `mdvu.crash.log` next to the executable — after a normal installa
 
 To remove the rest as well:
 
-- the settings folder `%APPDATA%\m3worksde\mdVu` (settings, favorites, tags and your `user.css`)
+- the settings folder `%APPDATA%\m3worksde\mdVu` (settings, favorites, tags, notes and your `user.css`)
 - the registry key `HKCU\Software\m3worksde\mdVu` (the license acknowledgement)
 
 That's everything mdVü ever touches. In [portable mode](#portable-use), deleting the program folder is all there is to it — unless you removed a registration from an earlier installed copy, nothing was written elsewhere.
